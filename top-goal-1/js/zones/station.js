@@ -60,7 +60,7 @@ Templates.station = {size: 8, make: (name, data) => ({
     });
     // ركوب القطار بعد اكتماله
     let riding = false;
-    z.interact({get x() { return loco.position.x; }, get z() { return loco.position.z; }, r: 4.2, up: 2, label: 'اركب القطار', when: () => laps && !riding, run() {
+    z.interact({get x() { return loco.position.x; }, get z() { return loco.position.z; }, r: 4.2, up: 2, label: 'اركبي القطار', when: () => laps && !riding, run() {
       riding = true; z.effect('whistle', {gain: .5}); z.carry(cars[0], {x: 0, y: .72, z: 0}, {sit: true});
       setTimeout(() => { if (riding) z.dismount = () => { riding = false; z.dismount = null; const q = point(front - GAP, R - 4); z.drop(q.x, q.z); }; }, 700);
     }});
@@ -114,7 +114,7 @@ Templates.station = {size: 8, make: (name, data) => ({
       restore, outcome,
       fits: (i, q) => plain(q) && q.pictures, panel: () => ({forward: 8.4, also: []}),
       async fill(from, to, live) { for (let i = from; i < to; i++) { pieces[i].visible = true; z.pop(pieces[i], .5); } z.effect('rail'); await roll(stop(to), .8 * (to - from)); },
-      next: (i, to) => ({label: 'اركب القطار', async run() { if (cars.length < to) restore(to); z.carry(cars[0], {x: 0, y: .78, z: 0}); z.release(); await roll((to - .56) * STEP, 2.2); if (!z.alive) return; const q = z.at(to, 3.2, -1); z.drop(q.x, q.z); z.effect('land'); }}),
+      next: (i, to) => ({label: 'اركبي القطار', async run() { if (cars.length < to) restore(to); z.carry(cars[0], {x: 0, y: .78, z: 0}); z.release(); await roll((to - .56) * STEP, 2.2); if (!z.alive) return; const q = z.at(to, 3.2, -1); z.drop(q.x, q.z); z.effect('land'); }}),
       present(i, q, choices) {
         const slots = z.row(i, choices.length, {gap: 2.5, forward: 8.9, up: 1.75, stand: 6}), wagons = choices.map((id, k) => { const g = wagon(tints[(i * 3 + k * 2) % 8]); g.position.set(slots[k].x, 1.28, slots[k].z); g.rotation.y = z.spots[i].yaw + Math.PI / 2; z.root.add(g); z.pop(g, .4 + k * .1); return g; });
         slots.forEach(s => s.y = 2.85); let closed = false;

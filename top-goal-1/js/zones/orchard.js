@@ -214,7 +214,7 @@ Templates.orchard = {size: 7, make(name, data, station) {
     b.torus(.8, .2, 0xb07b45, {x: last.x, y: last.y + .16, z: last.z, rx: Math.PI / 2, seg: 14});
     z.quill = {x: last.x, y: last.y + .3, z: last.z};
     { const q = s => { const c = curve.at(s); return {x: c.x, z: c.z}; }; z.letters = [q((stops[0] + stops[1]) / 2), {...q((stops[3] + stops[4]) / 2), up: 2.3}, q((stops[5] + stops[6]) / 2)]; }
-    let shaking = false; z.interact({x: Math.sin(doorway) * 3.6, z: Math.cos(doorway) * 3.6, r: 3.2, label: 'هزّ الشجرة', when: () => !shaking && shown >= 7, run() { shaking = true; z.effect('leaves', {variants: 2, gain: .8}); for (let k = 0; k < 14; k++) z.fx.puff('leaf', z.rand(-7, 7), TOP + 13, z.rand(-7, 7), {n: 3, color: ['#ffc3d4', '#ffe3ea', '#a5db57'], up: [-1.4, 0], g: 1.6, life: [2, 3]}); z.wait(1.4).then(() => shaking = false); }});
+    let shaking = false; z.interact({x: Math.sin(doorway) * 3.6, z: Math.cos(doorway) * 3.6, r: 3.2, label: 'هزّي الشجرة', when: () => !shaking && shown >= 7, run() { shaking = true; z.effect('leaves', {variants: 2, gain: .8}); for (let k = 0; k < 14; k++) z.fx.puff('leaf', z.rand(-7, 7), TOP + 13, z.rand(-7, 7), {n: 3, color: ['#ffc3d4', '#ffe3ea', '#a5db57'], up: [-1.4, 0], g: 1.6, life: [2, 3]}); z.wait(1.4).then(() => shaking = false); }});
 
     // ---------- الحالة
     let shown = 0, wideShot = false;

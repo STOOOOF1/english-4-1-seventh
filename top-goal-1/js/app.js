@@ -11,7 +11,7 @@
   // داخل التطبيق المثبّت يظهر الزر حتى يكتمل التحميل فقط، وعليه النسبة
   const label = button.lastChild;
   const set = (s, p = percent) => {
-    state = s; percent = p; label.textContent = s === 'loading' ? ` التحميل ${number(p)}٪` : ' حمّل اللعبة';
+    state = s; percent = p; label.textContent = s === 'loading' ? ` التحميل ${number(p)}٪` : ' حمّلي اللعبة';
     if (installed()) button.hidden = s === 'ready'; draw();
   };
   device.addEventListener('message', e => { if (e.data?.total && state === 'loading') set('loading', Math.floor(e.data.done / e.data.total * 100)); });
@@ -30,18 +30,18 @@
       follow(reg.installing); reg.addEventListener('updatefound', () => follow(reg.installing));
     } catch { if (state !== 'ready') set('failed'); }
   }
-  const steps = () => ios ? '<p>لتظهر أيقونة على الشاشة، من متصفح Safari:</p><ol><li>اضغط زر المشاركة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li></ol><p>ثبّتها قبل بدء اللعب، فالتقدّم في المتصفح لا ينتقل إلى الأيقونة. وافتحها مرة وأنت متصل بالإنترنت.</p>'
-    : '<p>لتظهر أيقونة على الشاشة: افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن لم تجدها فافتح الرابط في Chrome.</p>';
+  const steps = () => ios ? '<p>لتظهر أيقونة على الشاشة، من متصفح Safari:</p><ol><li>اضغطي زر المشاركة.</li><li>اختاري «إضافة إلى الشاشة الرئيسية».</li></ol><p>ثبّتيها قبل بدء اللعب، فالتقدّم في المتصفح لا ينتقل إلى الأيقونة. وافتحيها مرة وأنتِ متصلة بالإنترنت.</p>'
+    : '<p>لتظهر أيقونة على الشاشة: افتحي قائمة المتصفح، ثم اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن لم تجديها فافتحي الرابط في Chrome.</p>';
   function draw() {
     const box = $('#getting'); if (!box) return;
-    box.innerHTML = state === 'failed' ? '<p>انقطع التحميل. تأكّد من الإنترنت ثم أعد المحاولة.</p><button id="retry" class="green">أعد المحاولة</button>'
+    box.innerHTML = state === 'failed' ? '<p>انقطع التحميل. تأكّدي من الإنترنت ثم أعيدي المحاولة.</p><button id="retry" class="green">أعيدي المحاولة</button>'
       : state !== 'ready' ? `<p role="status">جارٍ التحميل… ${number(percent)}٪</p><progress max="100" value="${percent}" aria-label="التحميل"></progress>`
-      : '<p class="done" role="status">تمّ! اللعبة تعمل الآن بلا إنترنت.</p>' + (installed() ? '' : prompt ? '<button id="install" class="green">ثبّتها على الشاشة</button>' : steps());
+      : '<p class="done" role="status">تمّ! اللعبة تعمل الآن بلا إنترنت.</p>' + (installed() ? '' : prompt ? '<button id="install" class="green">ثبّتيها على الشاشة</button>' : steps());
     if ($('#retry')) $('#retry').onclick = fetchAll;
     if ($('#install')) $('#install').onclick = async () => { const p = prompt; prompt = null; p.prompt(); const {outcome} = await p.userChoice; if (outcome === 'accepted') modal.close(); else draw(); };
   }
   button.onclick = () => {
-    dialog(`<h2>حمّل اللعبة</h2><p>الحجم ${mega(size)}، مرة واحدة.</p><div id="getting"></div>` + (matchMedia('(hover:hover) and (pointer:fine)').matches ? `<hr><p>للحاسوب أو ذاكرة USB: <a href="game-offline.html" download>اللعبة في ملف واحد</a> (${mega(fileSize)})</p>` : ''));
+    dialog(`<h2>حمّلي اللعبة</h2><p>الحجم ${mega(size)}، مرة واحدة.</p><div id="getting"></div>` + (matchMedia('(hover:hover) and (pointer:fine)').matches ? `<hr><p>للحاسوب أو ذاكرة USB: <a href="game-offline.html" download>اللعبة في ملف واحد</a> (${mega(fileSize)})</p>` : ''));
     draw(); fetchAll();
   };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; draw(); });

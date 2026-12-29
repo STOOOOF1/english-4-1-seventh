@@ -11,7 +11,7 @@ const latin = v => /[A-Za-z]/.test(v) && !/[\u0600-\u06FF]/.test(v);
 const math = v => Array.isArray(v) ? v.map(math) : typeof v !== 'string' ? v : latin(v) ? '\u2066' + v + '\u2069' : v.replace(/[0-9A-Za-z(…√−-][0-9A-Za-z.,+−×÷*\/=<>≤≥()^%°…√ -]*[0-9A-Za-z)%°…]/g, s => /[+−×÷*\/=<>≤≥^-]/.test(s) && /[0-9A-Za-z]/.test(s) ? '\u2066' + s + '\u2069' : s);
 const stations = CONTENT.stations.map(s => ({...s, tasks: s.tasks.map(raw => {
   const t = {...raw, ...Object.fromEntries(['ask', 'text', 'options', 'steps', 'answer', 'hint', 'explain', 'result', 'sign'].filter(k => raw[k] && raw.type !== 'trace' && !(raw.pictures && /options|answer/.test(k))).map(k => [k, math(raw[k])])), why: raw.why && Object.fromEntries(Object.entries(raw.why).map(([k, v]) => [math(k), math(v)]))};
-  const base = {prompt: t.ask, text: t.text || '', image: t.image, hint: t.hint || 'فكّر مرة أخرى', why: t.why || {}, explain: t.explain || '', learn: t.learn && {...t.learn, title: math(t.learn.title), text: math(t.learn.text)}, page: t.page,
+  const base = {prompt: t.ask, text: t.text || '', image: t.image, hint: t.hint || 'فكّري مرة أخرى', why: t.why || {}, explain: t.explain || '', learn: t.learn && {...t.learn, title: math(t.learn.title), text: math(t.learn.text)}, page: t.page,
     audio: [].concat(t.say || [t.ask, t.text]).filter(Boolean), reply: t.reply && [].concat(t.reply)};
   if (t.type === 'trace') return {...base, trace: true, choices: [], answer: null, result: t.text, sign: t.sign || t.text};
   if (t.type === 'order') return {...base, choices: t.steps, answer: t.steps, sequence: t.steps, result: '', sign: t.sign || t.steps.join(' ← ')};

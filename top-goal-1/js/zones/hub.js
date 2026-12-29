@@ -70,10 +70,10 @@ Zones[9] = {
       const ribbon = z.build(m => { for (const s of [-1, 1]) m.box(3.9, .42, .08, color, {y: 1.7, rz: s * .62, z: s * .05, r: .03}); m.sphere(.42, 0xffd24a, {y: 1.7, z: .1, sz: .5}); m.box(.12, .26, .1, 0x7a4320, {y: 1.66, z: .32, r: .02}); }); g.add(ribbon);
       const wall = ground.solid({x, z: zz, hw: 1.4, hd: .25, ry: a + Math.PI, y1: y + 4, sight: false});
       const badge = Kit.picture('star', .8, {frame: false}); badge.position.set(1.75, 2.4, .46); g.add(badge);
-      z.interact({x: Math.sin(a) * 18.6, z: Math.cos(a) * 18.6, r: 2.3, up: 2.4, get label() { return i <= stageNow() ? 'ادخل' : 'مغلقة'; }, run: () => visit(i)});
+      z.interact({x: Math.sin(a) * 18.6, z: Math.cos(a) * 18.6, r: 2.3, up: 2.4, get label() { return i <= stageNow() ? 'ادخلي' : 'مغلقة'; }, run: () => visit(i)});
       return {a, veil, ribbon, wall, badge, i};
     });
-    function visit(i) { if (i <= stageNow() && i < GATES) { sound.effect('door'); window.game.enter(i, {arrive: true}); } else { sound.effect('wrong'); window.game.banner('أكمل «' + stations[Math.min(GATES - 1, stageNow())].name + '» أولًا'); } }
+    function visit(i) { if (i <= stageNow() && i < GATES) { sound.effect('door'); window.game.enter(i, {arrive: true}); } else { sound.effect('wrong'); window.game.banner('أكملي «' + stations[Math.min(GATES - 1, stageNow())].name + '» أولًا'); } }
     // السير عبر البوابة المفتوحة يدخل المنطقة
     let leaving = false;
     z.update((dt, t) => {

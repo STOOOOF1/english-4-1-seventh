@@ -18,19 +18,19 @@ $('#full').onclick = async () => { try { if (document.fullscreenElement) await d
 function dialog(html) { $('#content').innerHTML = html; if (!modal.open) modal.showModal(); }
 $('#close').onclick = () => modal.close();
 $('#help').onclick = () => {
-  dialog('<h2>كيف ألعب؟</h2><ol class="how"><li>' + image('star') + 'اتبع النجمة، أو اضغط زرّها ليمشي الدب إليها.</li><li>' + icon('volume') + 'استمع إلى السؤال.</li><li>' + icon('hand') + 'اضغط الإجابة، وشاهد ما يتغيّر في الوادي!</li><li>' + icon('library') + 'أعد الصفحات كلها إلى الكتاب لتأخذ شهادتك.</li><li>' + icon('wings') + 'تحوّل إلى طائر صغير وتجوّل في الوادي كله.</li></ol><p class="keys">على الحاسوب: الأسهم أو WASD للمشي، والمسافة للقفز، وE للتفاعل، وF للطائر. وفي الطيران: المسافة للصعود، وShift للنزول.</p><button class="green" id="understood">فهمت</button>');
+  dialog('<h2>كيف ألعب؟</h2><ol class="how"><li>' + image('star') + 'اتبعي النجمة، أو اضغطي زرّها ليمشي الدب إليها.</li><li>' + icon('volume') + 'استمعي إلى السؤال.</li><li>' + icon('hand') + 'اضغطي الإجابة، وشاهدي ما يتغيّر في الوادي!</li><li>' + icon('library') + 'أعيدي الصفحات كلها إلى الكتاب لتأخذي شهادتكِ.</li><li>' + icon('wings') + 'تحوّلي إلى طائر صغير وتجوّلي في الوادي كله.</li></ol><p class="keys">على الحاسوب: الأسهم أو WASD للمشي، والمسافة للقفز، وE للتفاعل، وF للطائر. وفي الطيران: المسافة للصعود، وShift للنزول.</p><button class="green" id="understood">فهمت</button>');
   $('#understood').onclick = () => modal.close(); sound.play('welcome', 'name', 'go', 'guide', 'goal');
 };
 modal.onclose = () => { if (screen === 'start') sound.stop(); };
 function confirmReset(text, yes) {
-  dialog('<h2>انتبه!</h2><p>' + text + '</p><div class="row"><button id="no">رجوع</button><button class="green" id="yes">نعم، ابدأ من جديد</button></div>');
+  dialog('<h2>انتبهي!</h2><p>' + text + '</p><div class="row"><button id="no">رجوع</button><button class="green" id="yes">نعم، ابدئي من جديد</button></div>');
   $('#no').onclick = () => modal.close(); $('#yes').onclick = () => { modal.close(); yes(); };
 }
 $('#prefs').onclick = () => {
   const levels = [['voice', 'صوت السؤال'], ['nature', 'الطيور وخرير الماء'], ['effects', 'مؤثرات اللعب']].map(([id, label]) =>
     `<label class="level">${label}<output>${number(sound.levels[id])}٪</output><input type="range" min="0" max="100" value="${sound.levels[id]}" data-channel="${id}" aria-label="${label}" dir="ltr"></label>`).join('');
-  dialog('<h2>الإعدادات</h2>' + levels + '<button id="sample">' + icon('volume') + 'جرّب الصوت</button><hr><p>جودة الرسوم</p><div class="row">' + ['خفيفة', 'متوسطة', 'عالية'].map((s, i) => '<button data-q="' + i + '" class="' + (save.data.quality === i ? 'selected' : '') + '">' + s + '</button>').join('') +
-    '</div><p>«خفيفة» رسوم مسطّحة للأجهزة البطيئة.</p><label class="check"><input type="checkbox" id="calm"' + (calm() ? ' checked' : '') + '> تقليل الحركة</label><hr><p>' + [CONTENT.subtitle, CONTENT.school, CONTENT.source && 'المصدر: ' + CONTENT.source].filter(Boolean).join('<br>') + '</p><p>يُحفظ تقدّم آخر لاعب على هذا الجهاز فقط.</p><button id="credits">المصادر والتراخيص</button>');
+  dialog('<h2>الإعدادات</h2>' + levels + '<button id="sample">' + icon('volume') + 'جرّبي الصوت</button><hr><p>جودة الرسوم</p><div class="row">' + ['خفيفة', 'متوسطة', 'عالية'].map((s, i) => '<button data-q="' + i + '" class="' + (save.data.quality === i ? 'selected' : '') + '">' + s + '</button>').join('') +
+    '</div><p>«خفيفة» رسوم مسطّحة للأجهزة البطيئة.</p><label class="check"><input type="checkbox" id="calm"' + (calm() ? ' checked' : '') + '> تقليل الحركة</label><hr><p>' + [CONTENT.subtitle, CONTENT.school, CONTENT.source && 'المصدر: ' + CONTENT.source].filter(Boolean).join('<br>') + '</p><p>يُحفظ تقدّم آخر لاعبة على هذا الجهاز فقط.</p><button id="credits">المصادر والتراخيص</button>');
   $('#content').querySelectorAll('[data-channel]').forEach(slider => slider.oninput = () => { sound.setLevel(slider.dataset.channel, slider.valueAsNumber); slider.previousElementSibling.textContent = number(slider.valueAsNumber) + '٪'; updateSound(); });
   $('#sample').onclick = () => { sound.mute(false); updateSound(); sound.play('welcome'); sound.effect('letter'); };
   $('#calm').onchange = e => save.write({calm: e.target.checked});
@@ -46,7 +46,7 @@ function home() { closeWorlds(); sound.stop(); show('start'); updateEntry(); }
 $('#back').onclick = home;
 function updateEntry() {
   const name = input.value.trim(), same = name && name === save.data.name;
-  $('#play span').textContent = same && save.data.done >= Engine.total ? 'عرض الشهادة' : same && save.data.done ? 'أكمل المغامرة' : 'ابدأ المغامرة';
+  $('#play span').textContent = same && save.data.done >= Engine.total ? 'عرض الشهادة' : same && save.data.done ? 'أكملي المغامرة' : 'ابدئي المغامرة';
 }
 input.oninput = () => { input.setCustomValidity(''); updateEntry(); }; updateEntry();
 // ملفات العالم ثلاثي الأبعاد. تُعاد المحاولة مرتين بعنوان جديد قبل إعلان الفشل.
@@ -60,8 +60,8 @@ const loadThree = () => loading ??= Promise.all([load('THREE', 'assets/three.min
 const webgl = () => { try { const gl = document.createElement('canvas').getContext('webgl2'); const ok = !!gl; gl?.getExtension('WEBGL_lose_context')?.loseContext(); return ok; } catch { return false; } };
 $('#entry').onsubmit = e => {
   e.preventDefault(); if (pending) return; player = input.value.trim();
-  if (!/\p{L}/u.test(player)) { input.setCustomValidity('اكتب اسمك بالحروف'); input.reportValidity(); return; }
-  if (player !== save.data.name) { if (save.data.name && save.data.done) { confirmReset('سيُمسح تقدّم «<bdi></bdi>» ويبدأ لاعب جديد.', () => { save.reset(player); open(); }); $('#content bdi').textContent = save.data.name; return; } save.reset(player); }
+  if (!/\p{L}/u.test(player)) { input.setCustomValidity('اكتبي اسمكِ بالحروف'); input.reportValidity(); return; }
+  if (player !== save.data.name) { if (save.data.name && save.data.done) { confirmReset('سيُمسح تقدّم «<bdi></bdi>» وتبدأ لاعبة جديدة.', () => { save.reset(player); open(); }); $('#content bdi').textContent = save.data.name; return; } save.reset(player); }
   if (save.data.done >= Engine.total) return award(); open();
 };
 async function open() {
@@ -80,9 +80,9 @@ async function open() {
 function trouble(why, error) {
   if (screen === 'world') home();
   dialog('<h2>لم يُفتح الوادي</h2><p>' + {
-    files: 'لم يكتمل تنزيل رسوم الوادي. تأكّد من الإنترنت ثم أعد المحاولة.',
-    graphics: 'المتصفح لا يشغّل الرسوم ثلاثية الأبعاد الآن. أغلق النوافذ الأخرى أو حدّث المتصفح، ثم أعد المحاولة.',
-    error: 'حدث خطأ أثناء رسم الوادي. أعد المحاولة.'}[why] + '</p><div class="row"><button id="again3d" class="green">أعد المحاولة</button><button id="flat">العب برسوم بسيطة</button></div>' + (error ? '<pre dir="ltr" class="why"></pre>' : ''));
+    files: 'لم يكتمل تنزيل رسوم الوادي. تأكّدي من الإنترنت ثم أعيدي المحاولة.',
+    graphics: 'المتصفح لا يشغّل الرسوم ثلاثية الأبعاد الآن. أغلقي النوافذ الأخرى أو حدّثي المتصفح، ثم أعيدي المحاولة.',
+    error: 'حدث خطأ أثناء رسم الوادي. أعيدي المحاولة.'}[why] + '</p><div class="row"><button id="again3d" class="green">أعيدي المحاولة</button><button id="flat">العبي برسوم بسيطة</button></div>' + (error ? '<pre dir="ltr" class="why"></pre>' : ''));
   if (error) $('#content .why').textContent = String(error.message || error).slice(0, 160);
   $('#again3d').onclick = () => { modal.close(); open(); };
   $('#flat').onclick = () => { modal.close(); if (why !== 'files') save.write({quality: 0}); openLight(); }; // انقطاع الإنترنت عابر، فلا يُحفظ

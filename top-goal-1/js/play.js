@@ -176,7 +176,7 @@ function createPlay({quality, onAward, onHome}) {
   }
   function collect(item) {
     treasures.splice(treasures.indexOf(item), 1); stage.puff('spark', item.x, item.y, item.z, {n: 22}); Kit.dispose(item.o);
-    if (item.quill) { save.write({quills: [...save.data.quills, z.index]}); sound.effect('quill'); stage.burst(item.x, item.y, item.z, 26); bear.cheer(1.2); bird.cheer(); banner('وجدتَ الريشة المخفية! 🪶'.replace(' 🪶', '')); return; }
+    if (item.quill) { save.write({quills: [...save.data.quills, z.index]}); sound.effect('quill'); stage.burst(item.x, item.y, item.z, 26); bear.cheer(1.2); bird.cheer(); banner('وجدتِ الريشة المخفية! 🪶'.replace(' 🪶', '')); return; }
     sound.effect('letter'); const got = {...save.data.letters}, list = [...(got[z.index] || [])]; list[item.i] = true; got[z.index] = list; save.write({letters: got});
     const word = TRAIL_WORDS[z.index], full = [0, 1, 2].every(i => list[i]);
     hud.letters.dir = latin(word) ? 'ltr' : 'rtl'; hud.letters.textContent = full ? word : [...word].map((l, i) => list[i] ? l : latin(word) ? '_' : 'ـ').join(' '); hud.letters.hidden = false; clearTimeout(collect.timer); collect.timer = setTimeout(() => hud.letters.hidden = true, 5200);
@@ -209,7 +209,7 @@ function createPlay({quality, onAward, onHome}) {
   // بطاقة شرح قصيرة قبل السؤال، ويعود إليها الطفل من زر «الشرح»
   function teach(me, q, task) {
     const card = q.learn, kept = [...hud.actions.childNodes]; me.busy = true; hud.options.classList.add('waiting'); hud.panel.classList.add('learn');
-    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمع">' + icon('volume') + '<span>استمع</span></button><h2>' + card.title + '</h2></div>' + (card.image ? '<div class="figure">' + image(card.image) + '</div>' : '') + '<p>' + card.text + '</p>';
+    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمعي">' + icon('volume') + '<span>استمعي</span></button><h2>' + card.title + '</h2></div>' + (card.image ? '<div class="figure">' + image(card.image) + '</div>' : '') + '<p>' + card.text + '</p>';
     hud.panel.hidden = false; me.replay = [card.title, card.text]; $('#listen').onclick = () => listen(...me.replay); sound.play(...me.replay);
     const go = element('button', 'green', '<span>فهمت، أجرّب</span>' + icon('arrow')); go.id = 'ready'; hud.actions.replaceChildren(go); hud.actions.hidden = false; go.focus({preventScroll: true}); frameTask();
     go.onclick = () => { if (me !== active) return; taught.add(task.id); sound.effect('tap'); me.busy = false; hud.options.classList.remove('waiting'); drawPanel(q, task); hud.actions.replaceChildren(...kept); hud.actions.hidden = !kept.length; ask(q); };
@@ -217,7 +217,7 @@ function createPlay({quality, onAward, onHome}) {
   function drawPanel(q, task) {
     hud.panel.classList.remove('learn'); const size = [...q.text].filter(c => !/\p{M}/u.test(c)).length;
     const ltr = latin(q.sequence ? q.sequence.join('') : q.text) ? ' dir="ltr"' : '', text = q.trace ? '' : q.text.includes('…') ? q.text.split('…').map(s => '<span>' + s + '</span>').join('<i class="blank">' + (ltr ? '?' : '؟') + '</i>') : q.sequence ? (q.text ? '<span class="word">' + q.text + '</span>' : '') + '<span class="slots"' + ltr + '>' + q.answer.map(() => '<i class="blank"></i>').join('') + '</span>' : q.text;
-    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمع">' + icon('volume') + '<span>استمع</span></button><h2>' + q.prompt + '</h2><span class="count">' + number(task.index + 1) + ' / ' + number(stations[task.stage].tasks.length) + '</span></div>' +
+    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمعي">' + icon('volume') + '<span>استمعي</span></button><h2>' + q.prompt + '</h2><span class="count">' + number(task.index + 1) + ' / ' + number(stations[task.stage].tasks.length) + '</span></div>' +
       (text || q.image ? '<div class="word' + (size > 60 ? ' tiny' : size > 26 ? ' small' : size > 14 ? ' mid' : '') + '">' + (q.image ? image(q.image) : '') + (text ? '<span class="text"' + ltr + '>' + text + '</span>' : '') + '</div>' : '') + '<div id="note" role="status"></div>';
     if (q.learn) { const b = element('button', 'recall', 'الشرح'); b.type = 'button'; b.onclick = () => { const me = active; if (me.solved || me.busy) return; const done = me.attempt.part; if (done) return; teach(me, q, task); }; hud.panel.querySelector('.head').append(b); }
     hud.panel.hidden = false; $('#listen').onclick = () => listen(...active.replay);
@@ -253,14 +253,14 @@ function createPlay({quality, onAward, onHome}) {
     if (review < 0) save.complete(me.task);
     sound.play(...result.audio); bear.cheer(1.7); me.buttons.forEach((o, i) => { o.disabled = true; if (i !== j && !q.sequence) o.classList.add('gone'); });
     const blank = hud.panel.querySelector('.text > .blank'); if (blank) { const t = hud.panel.querySelector('.text'); t.innerHTML = '<span class="full">' + q.full + '</span>'; }
-    const note = $('#note'); note.className = 'win'; note.innerHTML = '<span>أحسنت! ' + (q.result ? '<strong>' + (q.pictures ? image(q.answer) + ' ' : '') + q.result + '</strong>' : '') + (q.explain ? '<small>' + q.explain + '</small>' : '') + '</span>'; refresh(); frameLater();
+    const note = $('#note'); note.className = 'win'; note.innerHTML = '<span>أحسنتِ! ' + (q.result ? '<strong>' + (q.pictures ? image(q.answer) + ' ' : '') + q.result + '</strong>' : '') + (q.explain ? '<small>' + q.explain + '</small>' : '') + '</span>'; refresh(); frameLater();
     if (me.trace) { me.trace.locked = true; $('#pen').classList.add('done'); }
     showNext(me); const place = me.view.slots?.[j] || me.view.board?.corners[0]; if (place) stage.puff('spark', place.x, place.y, place.z, {n: 20});
     try { await me.view.solve?.(j); } catch (e) { console.error(e); }
   }
   const frameLater = () => requestAnimationFrame(() => active && frameTask());
   function showNext(me) {
-    const {task} = me, last = task.index + 1 === stations[task.stage].tasks.length, next = element('button', 'green', '<span>' + (me.view.next?.label || (last ? 'استعد الصفحة' : 'التالي')) + '</span>' + icon('arrow')); next.id = 'next';
+    const {task} = me, last = task.index + 1 === stations[task.stage].tasks.length, next = element('button', 'green', '<span>' + (me.view.next?.label || (last ? 'استعيدي الصفحة' : 'التالي')) + '</span>' + icon('arrow')); next.id = 'next';
     next.onclick = () => advance(me); hud.actions.replaceChildren();
     if (task.q.write) { const w = element('button', '', 'أكتبها'); w.id = 'practice'; w.onclick = () => practice(me); hud.actions.append(w); }
     hud.actions.append(next); hud.actions.hidden = false; next.focus({preventScroll: true});
@@ -283,16 +283,16 @@ function createPlay({quality, onAward, onHome}) {
   // ---------- الكتابة والتتبّع
   function startTrace(text, board, done, {practice = false} = {}) {
     const wrapEl = element('div'); wrapEl.id = 'pen'; const c = element('canvas'); c.width = 960; c.height = 330; c.setAttribute('aria-label', 'لوحة كتابة: ' + text); wrapEl.append(c); hud.options.append(wrapEl);
-    const erase = element('button', '', 'امسح'), ok = element('button', 'green', 'تمّت الكتابة'); erase.id = 'erase'; ok.id = 'done'; ok.disabled = true;
-    const trace = createTrace(c, text, {onProgress(f) { ok.disabled = f < Engine.threshold; const n = $('#note'); if (n && !trace?.locked) { n.className = ''; n.textContent = f < .01 ? 'مرّر القلم فوق الخط الرمادي' : f < Engine.threshold ? 'أكمل التتبّع • ' + number(Math.round(f * 100)) + '٪' : 'جميل! اضغط «تمّت الكتابة»'; } }});
+    const erase = element('button', '', 'امسحي'), ok = element('button', 'green', 'تمّت الكتابة'); erase.id = 'erase'; ok.id = 'done'; ok.disabled = true;
+    const trace = createTrace(c, text, {onProgress(f) { ok.disabled = f < Engine.threshold; const n = $('#note'); if (n && !trace?.locked) { n.className = ''; n.textContent = f < .01 ? 'مرّري القلم فوق الخط الرمادي' : f < Engine.threshold ? 'أكملي التتبّع • ' + number(Math.round(f * 100)) + '٪' : 'جميل! اضغطي «تمّت الكتابة»'; } }});
     erase.onclick = () => { trace.reset(); ok.disabled = true; sound.effect('paper'); }; ok.onclick = () => done(trace.fraction);
-    hud.actions.replaceChildren(erase, ok); hud.actions.hidden = false; active.trace = trace; active.practice = practice; $('#note').textContent = 'مرّر القلم فوق الخط الرمادي';
+    hud.actions.replaceChildren(erase, ok); hud.actions.hidden = false; active.trace = trace; active.practice = practice; $('#note').textContent = 'مرّري القلم فوق الخط الرمادي';
   }
   function stopTrace() { if (active?.trace) { active.trace.destroy?.(); active.trace = null; $('#pen')?.remove(); } }
   function practice(me) {
     const q = me.task.q, text = q.sequence ? q.text : q.answer; if (me !== active) return; me.replay = q.practice || ['write'];
-    hud.panel.querySelector('h2').textContent = 'تتبّع الخطّ بإصبعك أو بالفأرة'; hud.panel.querySelector('div.word')?.remove(); hud.options.replaceChildren(); me.buttons = []; $('#note').className = '';
-    sound.play(...me.replay); startTrace(text, null, f => { if (f < Engine.threshold || !me.trace) return; me.trace.locked = true; $('#pen').classList.add('done'); $('#note').className = 'win'; $('#note').textContent = 'أحسنت!'; sound.effect('letter'); bear.cheer(1.2); showNext(me); $('#practice')?.remove(); }, {practice: true});
+    hud.panel.querySelector('h2').textContent = 'تتبّعي الخطّ بإصبعكِ أو بالفأرة'; hud.panel.querySelector('div.word')?.remove(); hud.options.replaceChildren(); me.buttons = []; $('#note').className = '';
+    sound.play(...me.replay); startTrace(text, null, f => { if (f < Engine.threshold || !me.trace) return; me.trace.locked = true; $('#pen').classList.add('done'); $('#note').className = 'win'; $('#note').textContent = 'أحسنتِ!'; sound.effect('letter'); bear.cheer(1.2); showNext(me); $('#practice')?.remove(); }, {practice: true});
   }
   function layoutOptions() {
     if (!active) return; const v = active.view;
@@ -331,8 +331,8 @@ function createPlay({quality, onAward, onHome}) {
     hud.pages.querySelector('span').textContent = number(Engine.locate(save.data.done).stage) + ' / ' + number(stations.length);
     const flying = mode === 'bird', free = roaming() || mode === 'carried', g = goal(), guest = visiting(); hud.goal.hidden = !roaming() || !g && !guest; hud.leave.hidden = mode !== 'task';
     document.body.classList.toggle('roaming', roaming()); document.body.classList.toggle('flying', flying); $('#map').hidden = !flying;
-    $('#bird').innerHTML = flying ? image('bear') : icon('wings'); $('#bird').setAttribute('aria-label', flying ? 'عد دبًا' : 'تحوّل إلى طائر'); $('#bird').classList.toggle('fresh', !save.data.flew); hud.jump.setAttribute('aria-label', flying ? 'اصعد' : 'اقفز');
-    if (z) { const done = finished(); $('#goal span').textContent = guest ? 'العب: ' + stations[Engine.locate(save.data.done).stage].name : z.index === HUB ? zone.goalLabel?.() || '' : review >= 0 ? 'مراجعة' : done ? 'إلى المكتبة' : z.spec?.title || stations[z.index].name; $('#review').hidden = !(done && mode === 'free' && review < 0); $('#hub').hidden = z.index === HUB || !free; }
+    $('#bird').innerHTML = flying ? image('bear') : icon('wings'); $('#bird').setAttribute('aria-label', flying ? 'عودي دبًا' : 'تحوّلي إلى طائر'); $('#bird').classList.toggle('fresh', !save.data.flew); hud.jump.setAttribute('aria-label', flying ? 'اصعدي' : 'اقفزي');
+    if (z) { const done = finished(); $('#goal span').textContent = guest ? 'العبي: ' + stations[Engine.locate(save.data.done).stage].name : z.index === HUB ? zone.goalLabel?.() || '' : review >= 0 ? 'مراجعة' : done ? 'إلى المكتبة' : z.spec?.title || stations[z.index].name; $('#review').hidden = !(done && mode === 'free' && review < 0); $('#hub').hidden = z.index === HUB || !free; }
     if (!free) hud.act.hidden = true;
   }
   $('#review').onclick = () => { review = Engine.firstOf(z.index); placeMarker(); refresh(); goTo(); };
@@ -361,7 +361,7 @@ function createPlay({quality, onAward, onHome}) {
     if (!flyer.ready) flyer.survey(z.ground, z.root.getObjectByName('statics'));
     if (!rings) rings = createRings(z, flyer); else if (!rings.left) rings.reset(); rings.mesh.visible = true;
     mode = 'bird'; if (!quiet) p.y += .9; shape(true); flyer.start(p.heading); bird.root.position.set(p.x, p.y, p.z); bird.root.rotation.y = p.heading;
-    if (!quiet) { feathers(); sound.effect('pop3'); sound.effect('flap'); sound.effect('bird1', {gain: .5}); if (!save.data.flew) { save.write({flew: true}); banner('اصعد وانزل بالسهمين'); } }
+    if (!quiet) { feathers(); sound.effect('pop3'); sound.effect('flap'); sound.effect('bird1', {gain: .5}); if (!save.data.flew) { save.write({flew: true}); banner('اصعدي وانزلي بالسهمين'); } }
     refresh(); placeMarker();
   }
   function toBear(at, then) {
@@ -393,7 +393,7 @@ function createPlay({quality, onAward, onHome}) {
   }
   function openMap() {
     const now = Engine.locate(save.data.done).stage;
-    dialog('<h2>إلى أين نطير؟</h2><div class="isles">' + [...stations.map((s, i) => [i, Zones[i].title, i < now ? image('star') : i > now ? '<small>للفرجة</small>' : '<small>مهمتك هنا</small>']), [HUB, Zones[HUB].title, image('book')]].map(([i, title, mark]) => `<button data-isle="${i}"${i === z.index ? ' class="selected" aria-current="true"' : ''}>${i === HUB ? '' : '<b>' + number(i + 1) + '</b>'}<span>${title}</span>${mark}</button>`).join('') + '</div>');
+    dialog('<h2>إلى أين نطير؟</h2><div class="isles">' + [...stations.map((s, i) => [i, Zones[i].title, i < now ? image('star') : i > now ? '<small>للفرجة</small>' : '<small>مهمتكِ هنا</small>']), [HUB, Zones[HUB].title, image('book')]].map(([i, title, mark]) => `<button data-isle="${i}"${i === z.index ? ' class="selected" aria-current="true"' : ''}>${i === HUB ? '' : '<b>' + number(i + 1) + '</b>'}<span>${title}</span>${mark}</button>`).join('') + '</div>');
     $('#content').querySelectorAll('[data-isle]').forEach(b => b.onclick = () => { $('#modal').close(); if (+b.dataset.isle !== z.index) enter(+b.dataset.isle, {form: 'bird', arrive: true}); });
   }
   function soar(dt) {
@@ -403,7 +403,7 @@ function createPlay({quality, onAward, onHome}) {
     near = f.edge ? {label: 'إلى أين نطير؟', run: openMap} : null; hud.act.hidden = !near; if (near) hud.act.querySelector('span').textContent = near.label;
     for (const item of treasures) if (Math.hypot(p.x - item.x, p.y - item.y, p.z - item.z) < 1.5) { collect(item); break; }
     const ring = rings?.pass(p.x, p.y, p.z); if (ring) { const got = rings.total - rings.left; sound.effect('letter'); stage.puff('spark', ring.x, ring.y, ring.z, {n: 24, spread: 1.4}); hud.letters.textContent = number(got) + ' / ' + number(rings.total); hud.letters.hidden = false; clearTimeout(collect.timer); collect.timer = setTimeout(() => hud.letters.hidden = true, 2600);
-      if (!rings.left) { bird.cheer(); stage.burst(p.x, p.y, p.z, 40); sound.effect('burst'); banner('طيّار ماهر! عبرتَ كل الحلقات'); } }
+      if (!rings.left) { bird.cheer(); stage.burst(p.x, p.y, p.z, 40); sound.effect('burst'); banner('طيران ماهر! عبرتِ كل الحلقات'); } }
     const water = z.ground.height(p.x, p.z) < WATER - .1; if (water && p.y < 1.5 && f.speed > .4 && Math.random() < dt * 22) stage.puff('splash', p.x, .1, p.z, {n: 2, up: [.8, 2]});
     if (f.speed > 1.02 && (gustAt -= dt) < 0) { gustAt = 2.4; sound.effect('wind', {gain: .3}); }
   }
@@ -475,7 +475,7 @@ function createPlay({quality, onAward, onHome}) {
       const s = active.stand, dx = s ? s.x - p.x : 0, dz = s ? s.z - p.z : 0, d = Math.hypot(dx, dz);
       if (d > .18 && !bear.cheering) { const k = Math.min(1, d * 1.4); walker.step(dt, z.ground, dx / d * k, dz / d * k); active.push = (active.push || 0) + dt; if (active.push > 2.5) { walker.place(s.x, z.ground.floor(s.x, s.z, p.y + 2).y, s.z, p.heading); active.push = 0; } }
       else { active.push = 0; walker.step(dt, z.ground, 0, 0); const look = active.solved ? active.view.yaw + Math.PI : active.view.yaw; p.heading += lerpAngle(look - p.heading) * Math.min(1, dt * 7); }
-    } else if (mode === 'carried' && mount) { near = z.dismount ? {label: 'انزل', run: z.dismount} : null; hud.act.hidden = !near; if (near) hud.act.querySelector('span').textContent = near.label; const v = new T.Vector3(mount.offset.x, mount.offset.y, mount.offset.z).applyMatrix4(mount.object.matrixWorld); const e = new T.Euler().setFromQuaternion(mount.object.getWorldQuaternion(new T.Quaternion()), 'YXZ'); Object.assign(p, {x: v.x, y: v.y, z: v.z, vx: 0, vz: 0, vy: 0, air: false, speed: 0, heading: e.y + (mount.offset.ry || 0), floorY: v.y}); }
+    } else if (mode === 'carried' && mount) { near = z.dismount ? {label: 'انزلي', run: z.dismount} : null; hud.act.hidden = !near; if (near) hud.act.querySelector('span').textContent = near.label; const v = new T.Vector3(mount.offset.x, mount.offset.y, mount.offset.z).applyMatrix4(mount.object.matrixWorld); const e = new T.Euler().setFromQuaternion(mount.object.getWorldQuaternion(new T.Quaternion()), 'YXZ'); Object.assign(p, {x: v.x, y: v.y, z: v.z, vx: 0, vz: 0, vy: 0, air: false, speed: 0, heading: e.y + (mount.offset.ry || 0), floorY: v.y}); }
     else walker.step(dt, z.ground, 0, 0);
   }
   function steer(dt) {

@@ -11,7 +11,7 @@ function element(tag, className = '', html = '') {
   if (html) el.innerHTML = html;
   return el;
 }
-const save = createSave(() => localStorage, () => toast('تعذّر حفظ التقدّم في هذا المتصفح. تستطيع إكمال اللعب، لكن لا تغلق الصفحة.'));
+const save = createSave(() => localStorage, () => toast('تعذّر حفظ التقدّم في هذا المتصفح. تستطيعين إكمال اللعب، لكن لا تغلقي الصفحة.'));
 // يحترم إعداد الجهاز ما لم يختر اللاعب غيره.
 const calm = () => save.data.calm ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 let toastTimer;

@@ -161,7 +161,7 @@ async function drawCertificate(canvas, name) {
 
 function setupAward({onAgain = () => {}} = {}) {
   $('#save').onclick = () => $('#paper').toBlob(blob => {
-    if (!blob) return toast('تعذّر حفظ الشهادة. جرّب زر الطباعة.');
+    if (!blob) return toast('تعذّر حفظ الشهادة. جرّبي زر الطباعة.');
     const link = element('a');
     link.href = URL.createObjectURL(blob); link.download = 'شهادة.png';
     document.body.append(link); link.click(); link.remove();

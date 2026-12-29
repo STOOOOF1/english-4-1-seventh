@@ -834,10 +834,10 @@ THE SOFTWARE.
 <div id="welcome">
 <h1></h1>
 <form id="entry" class="panel">
-<label for="player">ما اسمك؟</label>
-<div class="input"><svg><use href="#person"/></svg><input id="player" required maxlength="32" autocomplete="off" placeholder="اكتب اسمك هنا" pattern=".*\S.*"></div>
-<button class="green" id="play"><span>ابدأ المغامرة</span><svg><use href="#arrow"/></svg></button>
-<div id="links"><button type="button" id="help"><b>؟</b> كيف ألعب؟</button><button type="button" id="get" hidden><b><svg><use href="#arrow"/></svg></b> حمّل اللعبة</button></div>
+<label for="player">ما اسمكِ؟</label>
+<div class="input"><svg><use href="#person"/></svg><input id="player" required maxlength="32" autocomplete="off" placeholder="اكتبي اسمكِ هنا" pattern=".*\S.*"></div>
+<button class="green" id="play"><span>ابدئي المغامرة</span><svg><use href="#arrow"/></svg></button>
+<div id="links"><button type="button" id="help"><b>؟</b> كيف ألعب؟</button><button type="button" id="get" hidden><b><svg><use href="#arrow"/></svg></b> حمّلي اللعبة</button></div>
 </form>
 </div>
 <footer id="rights" hidden></footer>
@@ -852,14 +852,14 @@ THE SOFTWARE.
 <div id="actions" class="row" hidden></div>
 <div id="letters" hidden></div>
 <div id="banner" role="status" hidden></div>
-<div id="side"><button id="map" type="button" hidden>خريطة الوادي</button><button id="review" type="button" hidden>راجع الأنشطة</button></div>
+<div id="side"><button id="map" type="button" hidden>خريطة الوادي</button><button id="review" type="button" hidden>راجعي الأنشطة</button></div>
 <div id="stick" aria-hidden="true"><div></div></div>
 <button id="recenter" class="circle" type="button" aria-label="الكاميرا خلف الدب"><svg><use href="#camera"/></svg></button>
-<button id="bird" class="circle" type="button" aria-label="تحوّل إلى طائر"></button>
-<button id="down" class="circle" type="button" aria-label="انزل"><svg><use href="#arrow"/></svg></button>
+<button id="bird" class="circle" type="button" aria-label="تحوّلي إلى طائر"></button>
+<button id="down" class="circle" type="button" aria-label="انزلي"><svg><use href="#arrow"/></svg></button>
 <button id="act" type="button" hidden><svg><use href="#hand"/></svg><span></span></button>
-<button id="jump" class="circle" type="button" aria-label="اقفز"><svg><use href="#arrow"/></svg></button>
-<button id="skip" type="button" hidden>تخطَّ<svg><use href="#arrow"/></svg></button>
+<button id="jump" class="circle" type="button" aria-label="اقفزي"><svg><use href="#arrow"/></svg></button>
+<button id="skip" type="button" hidden>تخطّي<svg><use href="#arrow"/></svg></button>
 <div id="page-back" hidden><div class="page"></div><p>عادت صفحة إلى الكتاب!</p><div class="row"><button id="page-stay" type="button">أتجوّل هنا</button><button id="page-go" class="green" type="button"><span></span><svg><use href="#arrow"/></svg></button></div></div>
 </section>
 <section id="light" class="screen" hidden></section>
@@ -892,7 +892,7 @@ window.CONTENT = {
   id: 'top-goal-1-grade-4',
   title: 'مغامرة Top Goal', subject: 'اللغة الإنجليزية', subtitle: 'اللغة الإنجليزية • الصف الرابع • Top Goal 1', source: 'مراجعة منهج اللغة الإنجليزية للصف الرابع الابتدائي Top Goal 1',
   audience: 'upper', digits: 'ar', lang: 'ar', glyphs: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-  credits: [],
+  credits: [{label: 'تصميم وتكويد', text: 'horoof.top', href: 'https://horoof.top'}, {label: 'واتساب', text: '٠٥٤٥٧٨٢٥٣٤', href: 'https://wa.me/966545782534'}, {label: 'إشراف', text: 'أ. هدى نهاري هراش'}],
   stations: [
     {name: 'عائلتي', place: 'قطار العائلة', zone: 'station', trail: 'mom', goal: 'يميز أسماء أفراد العائلة بالإنجليزية', tasks: [
       {type: 'pick', learn: {title: 'سرّ كلمة grand', text: 'كلمة grand تزيد جيلًا على الاسم: son ابن، وgrandson حفيد. وكذلك parents الوالدان، فمن هم grandparents؟', image: 'books'}, ask: 'أي صورة تناسب هذه الكلمة؟', text: 'grandparents', pictures: true, options: ['grandparents', 'parents', 'cousins'], answer: 'grandparents', hint: 'هم والدا الأب أو الأم', why: {parents: 'هذه صورة الوالدين parents، والمطلوب أكبر بجيل.', cousins: 'هؤلاء أطفال، والمطلوب كبار السن.'}, explain: 'grandparents هم الأجداد.', page: 1},
@@ -926,8 +926,8 @@ window.CONTENT = {
     ]},
     {name: 'كم مرة؟', place: 'درب الفوانيس', biome: 'night', build: 'lamps', landmark: 'observatory', trail: 'day', goal: 'يستعمل ظروف التكرار ويختار do أو does', tasks: [
       {type: 'order', learn: {title: 'كم مرة؟', text: 'ظروف التكرار تخبرنا كم مرة نفعل الشيء. أكثرها always أي دائمًا، وأقلها never أي أبدًا.', image: 'calendar'}, ask: 'ما الترتيب من الأكثر إلى الأقل؟', steps: ['always', 'usually', 'sometimes', 'rarely', 'never'], sign: 'always 100%', hint: 'usually عادةً، وsometimes أحيانًا، وrarely نادرًا', explain: '100% ثم 75% ثم 40% ثم 10% ثم 0%.', page: 2},
-      {type: 'pick', ask: 'ما الكلمة المناسبة؟', text: 'I go every day after school to see what they need. I … help them.', options: ['always', 'usually', 'never'], answer: 'always', hint: 'every day تعني كل يوم، بلا انقطاع', why: {usually: 'usually عادةً لا كل مرة، والجملة تقول every day.', never: 'never تعني أبدًا، وهو يساعدهم كل يوم.'}, explain: 'every day تدل على always.', level: 'apply', page: 2},
-      {type: 'pick', ask: 'ما الكلمة المناسبة؟', text: "I don't like taking photos. I … take photos.", options: ['rarely', 'sometimes', 'always'], answer: 'rarely', hint: 'من لا يحب التصوير، هل يصوّر كثيرًا؟', why: {always: 'always دائمًا، وهو لا يحب التصوير.', sometimes: "sometimes أحيانًا، وdon't like تدل على ما هو أقل."}, explain: 'rarely تعني نادرًا.', level: 'apply', page: 4},
+      {type: 'pick', ask: 'ما الكلمة المناسبة؟', text: 'I go every day after school to see what they need. I … help them.', options: ['always', 'usually', 'never'], answer: 'always', hint: 'every day تعني كل يوم، بلا انقطاع', why: {usually: 'usually عادةً لا كل مرة، والجملة تقول every day.', never: 'never تعني أبدًا، والمساعدة هنا كل يوم.'}, explain: 'every day تدل على always.', level: 'apply', page: 2},
+      {type: 'pick', ask: 'ما الكلمة المناسبة؟', text: "I don't like taking photos. I … take photos.", options: ['rarely', 'sometimes', 'always'], answer: 'rarely', hint: 'من لا يحب التصوير، هل يصوّر كثيرًا؟', why: {always: 'always دائمًا، والجملة عن عدم حب التصوير.', sometimes: "sometimes أحيانًا، وdon't like تدل على ما هو أقل."}, explain: 'rarely تعني نادرًا.', level: 'apply', page: 4},
       {type: 'pick', learn: {title: 'do أم does؟', text: 'نسأل بكلمة do مع I وyou وwe وthey، ونسأل بكلمة does مع he وshe وit.', image: 'speech'}, ask: 'ما الكلمة المناسبة للسؤال؟', text: 'How often … you see your cousins?', options: ['do', 'does', 'is', 'are'], answer: 'do', hint: 'الفاعل هنا you', why: {does: 'does مع he وshe وit، والفاعل هنا you.', is: 'is لا تأتي مع you، وبعدها هنا فعل أصلي see.', are: 'are تحتاج إلى فعل آخره ing، والفعل هنا see.'}, explain: 'مع you نستعمل do.', level: 'apply', page: 4},
       {type: 'pick', ask: 'ما الجواب المناسب؟', text: 'How often do you walk in the park?', options: ['I always walk.', 'Yes, I did.', 'I texted my friend.'], answer: 'I always walk.', hint: 'How often تسأل: كم مرة؟', why: {'Yes, I did.': 'هذا جواب سؤال يبدأ بـ Did.', 'I texted my friend.': 'هذا لا يخبرنا كم مرة.'}, explain: 'جواب How often فيه ظرف تكرار مثل always.', level: 'analyze', page: 1},
     ]},
@@ -994,7 +994,7 @@ const latin = v => /[A-Za-z]/.test(v) && !/[\u0600-\u06FF]/.test(v);
 const math = v => Array.isArray(v) ? v.map(math) : typeof v !== 'string' ? v : latin(v) ? '\u2066' + v + '\u2069' : v.replace(/[0-9A-Za-z(…√−-][0-9A-Za-z.,+−×÷*\/=<>≤≥()^%°…√ -]*[0-9A-Za-z)%°…]/g, s => /[+−×÷*\/=<>≤≥^-]/.test(s) && /[0-9A-Za-z]/.test(s) ? '\u2066' + s + '\u2069' : s);
 const stations = CONTENT.stations.map(s => ({...s, tasks: s.tasks.map(raw => {
   const t = {...raw, ...Object.fromEntries(['ask', 'text', 'options', 'steps', 'answer', 'hint', 'explain', 'result', 'sign'].filter(k => raw[k] && raw.type !== 'trace' && !(raw.pictures && /options|answer/.test(k))).map(k => [k, math(raw[k])])), why: raw.why && Object.fromEntries(Object.entries(raw.why).map(([k, v]) => [math(k), math(v)]))};
-  const base = {prompt: t.ask, text: t.text || '', image: t.image, hint: t.hint || 'فكّر مرة أخرى', why: t.why || {}, explain: t.explain || '', learn: t.learn && {...t.learn, title: math(t.learn.title), text: math(t.learn.text)}, page: t.page,
+  const base = {prompt: t.ask, text: t.text || '', image: t.image, hint: t.hint || 'فكّري مرة أخرى', why: t.why || {}, explain: t.explain || '', learn: t.learn && {...t.learn, title: math(t.learn.title), text: math(t.learn.text)}, page: t.page,
     audio: [].concat(t.say || [t.ask, t.text]).filter(Boolean), reply: t.reply && [].concat(t.reply)};
   if (t.type === 'trace') return {...base, trace: true, choices: [], answer: null, result: t.text, sign: t.sign || t.text};
   if (t.type === 'order') return {...base, choices: t.steps, answer: t.steps, sequence: t.steps, result: '', sign: t.sign || t.steps.join(' ← ')};
@@ -1131,7 +1131,7 @@ function createSound(settings, urlFor) {
   let ctx, speech, background, loop, current, playing = false;
   let muted = !!settings.muted, unlocked = false, turn = 0, timer;
   // عبارات الواجهة. وما عداها يُنطق كما هو: نص السؤال نفسه.
-  const phrases = {welcome: 'أهلًا بك!', name: 'اكتب اسمك', go: 'هيا نبدأ المغامرة', guide: 'اتبع النجمة', goal: '', next: 'هيا إلى المحطة التالية', next2: 'المغامرة مستمرة', finish: 'مبارك! أكملت المغامرة', certificate: 'هذه شهادتك', ok: 'أحسنت', great: 'رائع', right: 'إجابة صحيحة', excellent: 'ممتاز', write: 'تتبع الخط', ...CONTENT.phrases};
+  const phrases = {welcome: 'أهلًا بكِ!', name: 'اكتبي اسمكِ', go: 'هيا نبدأ المغامرة', guide: 'اتبعي النجمة', goal: '', next: 'هيا إلى المحطة التالية', next2: 'المغامرة مستمرة', finish: 'مبارك! أكملتِ المغامرة', certificate: 'هذه شهادتكِ', ok: 'أحسنتِ', great: 'رائع', right: 'إجابة صحيحة', excellent: 'ممتاز', write: 'تتبعي الخط', ...CONTENT.phrases};
   // التسجيلات: js/voices.js يربط النص المنطوق بملفه، والمؤثر ببديله. وما لا تسجيل له ينطقه الجهاز.
   const recorded = window.VOICES || {}, swaps = window.EFFECTS || {}, clips = new Set([...(CONTENT.clips || []), 'valley']), clip = name => clips.has(name) ? name : recorded[String(phrases[name] ?? name).replace(/[\u2066\u2069]/g, '')], has = name => !!clip(name), lang = CONTENT.lang || 'ar';
   // لا يُنطق شيء إن لم يكن في الجهاز صوت بلغة المحتوى، فالنطق بصوت لغة أخرى يُفسد التعلّم
@@ -1359,7 +1359,7 @@ function element(tag, className = '', html = '') {
   if (html) el.innerHTML = html;
   return el;
 }
-const save = createSave(() => localStorage, () => toast('تعذّر حفظ التقدّم في هذا المتصفح. تستطيع إكمال اللعب، لكن لا تغلق الصفحة.'));
+const save = createSave(() => localStorage, () => toast('تعذّر حفظ التقدّم في هذا المتصفح. تستطيعين إكمال اللعب، لكن لا تغلقي الصفحة.'));
 // يحترم إعداد الجهاز ما لم يختر اللاعب غيره.
 const calm = () => save.data.calm ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 let toastTimer;
@@ -1651,7 +1651,7 @@ async function drawCertificate(canvas, name) {
 
 function setupAward({onAgain = () => {}} = {}) {
   $('#save').onclick = () => $('#paper').toBlob(blob => {
-    if (!blob) return toast('تعذّر حفظ الشهادة. جرّب زر الطباعة.');
+    if (!blob) return toast('تعذّر حفظ الشهادة. جرّبي زر الطباعة.');
     const link = element('a');
     link.href = URL.createObjectURL(blob); link.download = 'شهادة.png';
     document.body.append(link); link.click(); link.remove();
@@ -1675,7 +1675,7 @@ function createLight({onFinish = () => {}, onDeep = () => {}} = {}) {
   root.innerHTML = '<div class="flat"><div class="flat-top"><b></b><progress></progress><button type="button" class="flat-deep">' + icon('expand') + 'الوادي المجسّم</button></div><div class="panel flat-card"></div></div>';
   const card = root.querySelector('.flat-card'); root.querySelector('.flat-deep').onclick = onDeep;
   const say = (...names) => { replay = names; sound.play(...names); }, stop = () => { running = false; trace?.destroy?.(); trace = null; };
-  const head = title => '<div class="head"><button type="button" class="flat-listen" aria-label="استمع">' + icon('volume') + '</button><h2 tabindex="-1">' + title + '</h2></div>';
+  const head = title => '<div class="head"><button type="button" class="flat-listen" aria-label="استمعي">' + icon('volume') + '</button><h2 tabindex="-1">' + title + '</h2></div>';
   const wire = () => { card.querySelector('.flat-listen').onclick = () => { if (sound.muted) sound.mute(false); window.updateSound?.(); sound.play(...replay); }; card.querySelector('h2').focus({preventScroll: true}); root.scrollTop = 0; };
   function show() {
     trace?.destroy?.(); trace = null; const task = Engine.tasks[save.data.done]; if (!task) return onFinish();
@@ -1683,7 +1683,7 @@ function createLight({onFinish = () => {}, onDeep = () => {}} = {}) {
     if (q.learn && !taught.has(task.id)) { card.innerHTML = head(q.learn.title) + (q.learn.image ? '<div class="figure">' + image(q.learn.image) + '</div>' : '') + '<p>' + q.learn.text + '</p><button type="button" class="green" id="flat-ready">فهمت، أجرّب</button>'; $('#flat-ready').onclick = () => { taught.add(task.id); show(); }; wire(); return say(q.learn.title, q.learn.text); }
     const attempt = Engine.attempt(task); card.innerHTML = head(q.prompt) + (q.image ? '<div class="figure">' + image(q.image) + '</div>' : '') + (q.text && !q.trace ? '<p class="flat-text"' + (latin(q.text) ? ' dir="ltr"' : '') + '>' + q.text.replace('…', '<i class="blank">' + (latin(q.text) ? '?' : '؟') + '</i>') + '</p>' : '') + (q.sequence ? '<ol class="flat-order"' + (latin(q.sequence.join('')) ? ' dir="ltr"' : '') + '></ol>' : '') + '<div class="flat-options' + (q.pictures ? ' pictures' : '') + '"></div><div class="flat-note" role="status"></div>';
     const box = card.querySelector('.flat-options'), note = card.querySelector('.flat-note'); wire(); say(...q.audio);
-    const won = r => { save.complete(task); say(...r.audio); sound.effect('letter'); celebrate(16); box.querySelectorAll('button').forEach(b => b.disabled = true); note.className = 'flat-note win'; note.innerHTML = '<span>أحسنت! <strong>' + (q.result || q.full || '') + '</strong>' + (q.explain ? '<small>' + q.explain + '</small>' : '') + '</span>'; const next = element('button', 'green', 'التالي'); next.id = 'flat-next'; next.type = 'button'; next.onclick = show; card.append(next); next.focus(); };
+    const won = r => { save.complete(task); say(...r.audio); sound.effect('letter'); celebrate(16); box.querySelectorAll('button').forEach(b => b.disabled = true); note.className = 'flat-note win'; note.innerHTML = '<span>أحسنتِ! <strong>' + (q.result || q.full || '') + '</strong>' + (q.explain ? '<small>' + q.explain + '</small>' : '') + '</span>'; const next = element('button', 'green', 'التالي'); next.id = 'flat-next'; next.type = 'button'; next.onclick = show; card.append(next); next.focus(); };
     if (q.trace) { const c = element('canvas'), ok = element('button', 'green', 'تمّت الكتابة'); c.width = 960; c.height = 330; ok.disabled = true; ok.id = 'flat-done'; box.before(c); box.append(ok); trace = createTrace(c, q.text, {onProgress: f => ok.disabled = f < Engine.threshold}); ok.onclick = () => { const r = attempt.submitTrace(trace.fraction); if (r.status === 'solved') { trace.locked = true; won(r); } }; return; }
     for (const choice of attempt.choices) { const b = element('button', '', q.pictures ? image(choice) : '<span>' + choice + '</span>'); b.type = 'button'; b.dataset.choice = choice; box.append(b);
       b.onclick = () => { const r = attempt.submit(choice); if (r.status === 'locked') return; if (r.status === 'wrong') { note.className = 'flat-note'; note.textContent = r.hint; sound.effect('wrong'); say(...r.audio); return; }
@@ -2869,7 +2869,7 @@ function createPlay({quality, onAward, onHome}) {
   }
   function collect(item) {
     treasures.splice(treasures.indexOf(item), 1); stage.puff('spark', item.x, item.y, item.z, {n: 22}); Kit.dispose(item.o);
-    if (item.quill) { save.write({quills: [...save.data.quills, z.index]}); sound.effect('quill'); stage.burst(item.x, item.y, item.z, 26); bear.cheer(1.2); bird.cheer(); banner('وجدتَ الريشة المخفية! 🪶'.replace(' 🪶', '')); return; }
+    if (item.quill) { save.write({quills: [...save.data.quills, z.index]}); sound.effect('quill'); stage.burst(item.x, item.y, item.z, 26); bear.cheer(1.2); bird.cheer(); banner('وجدتِ الريشة المخفية! 🪶'.replace(' 🪶', '')); return; }
     sound.effect('letter'); const got = {...save.data.letters}, list = [...(got[z.index] || [])]; list[item.i] = true; got[z.index] = list; save.write({letters: got});
     const word = TRAIL_WORDS[z.index], full = [0, 1, 2].every(i => list[i]);
     hud.letters.dir = latin(word) ? 'ltr' : 'rtl'; hud.letters.textContent = full ? word : [...word].map((l, i) => list[i] ? l : latin(word) ? '_' : 'ـ').join(' '); hud.letters.hidden = false; clearTimeout(collect.timer); collect.timer = setTimeout(() => hud.letters.hidden = true, 5200);
@@ -2902,7 +2902,7 @@ function createPlay({quality, onAward, onHome}) {
   // بطاقة شرح قصيرة قبل السؤال، ويعود إليها الطفل من زر «الشرح»
   function teach(me, q, task) {
     const card = q.learn, kept = [...hud.actions.childNodes]; me.busy = true; hud.options.classList.add('waiting'); hud.panel.classList.add('learn');
-    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمع">' + icon('volume') + '<span>استمع</span></button><h2>' + card.title + '</h2></div>' + (card.image ? '<div class="figure">' + image(card.image) + '</div>' : '') + '<p>' + card.text + '</p>';
+    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمعي">' + icon('volume') + '<span>استمعي</span></button><h2>' + card.title + '</h2></div>' + (card.image ? '<div class="figure">' + image(card.image) + '</div>' : '') + '<p>' + card.text + '</p>';
     hud.panel.hidden = false; me.replay = [card.title, card.text]; $('#listen').onclick = () => listen(...me.replay); sound.play(...me.replay);
     const go = element('button', 'green', '<span>فهمت، أجرّب</span>' + icon('arrow')); go.id = 'ready'; hud.actions.replaceChildren(go); hud.actions.hidden = false; go.focus({preventScroll: true}); frameTask();
     go.onclick = () => { if (me !== active) return; taught.add(task.id); sound.effect('tap'); me.busy = false; hud.options.classList.remove('waiting'); drawPanel(q, task); hud.actions.replaceChildren(...kept); hud.actions.hidden = !kept.length; ask(q); };
@@ -2910,7 +2910,7 @@ function createPlay({quality, onAward, onHome}) {
   function drawPanel(q, task) {
     hud.panel.classList.remove('learn'); const size = [...q.text].filter(c => !/\p{M}/u.test(c)).length;
     const ltr = latin(q.sequence ? q.sequence.join('') : q.text) ? ' dir="ltr"' : '', text = q.trace ? '' : q.text.includes('…') ? q.text.split('…').map(s => '<span>' + s + '</span>').join('<i class="blank">' + (ltr ? '?' : '؟') + '</i>') : q.sequence ? (q.text ? '<span class="word">' + q.text + '</span>' : '') + '<span class="slots"' + ltr + '>' + q.answer.map(() => '<i class="blank"></i>').join('') + '</span>' : q.text;
-    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمع">' + icon('volume') + '<span>استمع</span></button><h2>' + q.prompt + '</h2><span class="count">' + number(task.index + 1) + ' / ' + number(stations[task.stage].tasks.length) + '</span></div>' +
+    hud.panel.innerHTML = '<div class="head"><button id="listen" type="button" aria-label="استمعي">' + icon('volume') + '<span>استمعي</span></button><h2>' + q.prompt + '</h2><span class="count">' + number(task.index + 1) + ' / ' + number(stations[task.stage].tasks.length) + '</span></div>' +
       (text || q.image ? '<div class="word' + (size > 60 ? ' tiny' : size > 26 ? ' small' : size > 14 ? ' mid' : '') + '">' + (q.image ? image(q.image) : '') + (text ? '<span class="text"' + ltr + '>' + text + '</span>' : '') + '</div>' : '') + '<div id="note" role="status"></div>';
     if (q.learn) { const b = element('button', 'recall', 'الشرح'); b.type = 'button'; b.onclick = () => { const me = active; if (me.solved || me.busy) return; const done = me.attempt.part; if (done) return; teach(me, q, task); }; hud.panel.querySelector('.head').append(b); }
     hud.panel.hidden = false; $('#listen').onclick = () => listen(...active.replay);
@@ -2946,14 +2946,14 @@ function createPlay({quality, onAward, onHome}) {
     if (review < 0) save.complete(me.task);
     sound.play(...result.audio); bear.cheer(1.7); me.buttons.forEach((o, i) => { o.disabled = true; if (i !== j && !q.sequence) o.classList.add('gone'); });
     const blank = hud.panel.querySelector('.text > .blank'); if (blank) { const t = hud.panel.querySelector('.text'); t.innerHTML = '<span class="full">' + q.full + '</span>'; }
-    const note = $('#note'); note.className = 'win'; note.innerHTML = '<span>أحسنت! ' + (q.result ? '<strong>' + (q.pictures ? image(q.answer) + ' ' : '') + q.result + '</strong>' : '') + (q.explain ? '<small>' + q.explain + '</small>' : '') + '</span>'; refresh(); frameLater();
+    const note = $('#note'); note.className = 'win'; note.innerHTML = '<span>أحسنتِ! ' + (q.result ? '<strong>' + (q.pictures ? image(q.answer) + ' ' : '') + q.result + '</strong>' : '') + (q.explain ? '<small>' + q.explain + '</small>' : '') + '</span>'; refresh(); frameLater();
     if (me.trace) { me.trace.locked = true; $('#pen').classList.add('done'); }
     showNext(me); const place = me.view.slots?.[j] || me.view.board?.corners[0]; if (place) stage.puff('spark', place.x, place.y, place.z, {n: 20});
     try { await me.view.solve?.(j); } catch (e) { console.error(e); }
   }
   const frameLater = () => requestAnimationFrame(() => active && frameTask());
   function showNext(me) {
-    const {task} = me, last = task.index + 1 === stations[task.stage].tasks.length, next = element('button', 'green', '<span>' + (me.view.next?.label || (last ? 'استعد الصفحة' : 'التالي')) + '</span>' + icon('arrow')); next.id = 'next';
+    const {task} = me, last = task.index + 1 === stations[task.stage].tasks.length, next = element('button', 'green', '<span>' + (me.view.next?.label || (last ? 'استعيدي الصفحة' : 'التالي')) + '</span>' + icon('arrow')); next.id = 'next';
     next.onclick = () => advance(me); hud.actions.replaceChildren();
     if (task.q.write) { const w = element('button', '', 'أكتبها'); w.id = 'practice'; w.onclick = () => practice(me); hud.actions.append(w); }
     hud.actions.append(next); hud.actions.hidden = false; next.focus({preventScroll: true});
@@ -2976,16 +2976,16 @@ function createPlay({quality, onAward, onHome}) {
   // ---------- الكتابة والتتبّع
   function startTrace(text, board, done, {practice = false} = {}) {
     const wrapEl = element('div'); wrapEl.id = 'pen'; const c = element('canvas'); c.width = 960; c.height = 330; c.setAttribute('aria-label', 'لوحة كتابة: ' + text); wrapEl.append(c); hud.options.append(wrapEl);
-    const erase = element('button', '', 'امسح'), ok = element('button', 'green', 'تمّت الكتابة'); erase.id = 'erase'; ok.id = 'done'; ok.disabled = true;
-    const trace = createTrace(c, text, {onProgress(f) { ok.disabled = f < Engine.threshold; const n = $('#note'); if (n && !trace?.locked) { n.className = ''; n.textContent = f < .01 ? 'مرّر القلم فوق الخط الرمادي' : f < Engine.threshold ? 'أكمل التتبّع • ' + number(Math.round(f * 100)) + '٪' : 'جميل! اضغط «تمّت الكتابة»'; } }});
+    const erase = element('button', '', 'امسحي'), ok = element('button', 'green', 'تمّت الكتابة'); erase.id = 'erase'; ok.id = 'done'; ok.disabled = true;
+    const trace = createTrace(c, text, {onProgress(f) { ok.disabled = f < Engine.threshold; const n = $('#note'); if (n && !trace?.locked) { n.className = ''; n.textContent = f < .01 ? 'مرّري القلم فوق الخط الرمادي' : f < Engine.threshold ? 'أكملي التتبّع • ' + number(Math.round(f * 100)) + '٪' : 'جميل! اضغطي «تمّت الكتابة»'; } }});
     erase.onclick = () => { trace.reset(); ok.disabled = true; sound.effect('paper'); }; ok.onclick = () => done(trace.fraction);
-    hud.actions.replaceChildren(erase, ok); hud.actions.hidden = false; active.trace = trace; active.practice = practice; $('#note').textContent = 'مرّر القلم فوق الخط الرمادي';
+    hud.actions.replaceChildren(erase, ok); hud.actions.hidden = false; active.trace = trace; active.practice = practice; $('#note').textContent = 'مرّري القلم فوق الخط الرمادي';
   }
   function stopTrace() { if (active?.trace) { active.trace.destroy?.(); active.trace = null; $('#pen')?.remove(); } }
   function practice(me) {
     const q = me.task.q, text = q.sequence ? q.text : q.answer; if (me !== active) return; me.replay = q.practice || ['write'];
-    hud.panel.querySelector('h2').textContent = 'تتبّع الخطّ بإصبعك أو بالفأرة'; hud.panel.querySelector('div.word')?.remove(); hud.options.replaceChildren(); me.buttons = []; $('#note').className = '';
-    sound.play(...me.replay); startTrace(text, null, f => { if (f < Engine.threshold || !me.trace) return; me.trace.locked = true; $('#pen').classList.add('done'); $('#note').className = 'win'; $('#note').textContent = 'أحسنت!'; sound.effect('letter'); bear.cheer(1.2); showNext(me); $('#practice')?.remove(); }, {practice: true});
+    hud.panel.querySelector('h2').textContent = 'تتبّعي الخطّ بإصبعكِ أو بالفأرة'; hud.panel.querySelector('div.word')?.remove(); hud.options.replaceChildren(); me.buttons = []; $('#note').className = '';
+    sound.play(...me.replay); startTrace(text, null, f => { if (f < Engine.threshold || !me.trace) return; me.trace.locked = true; $('#pen').classList.add('done'); $('#note').className = 'win'; $('#note').textContent = 'أحسنتِ!'; sound.effect('letter'); bear.cheer(1.2); showNext(me); $('#practice')?.remove(); }, {practice: true});
   }
   function layoutOptions() {
     if (!active) return; const v = active.view;
@@ -3024,8 +3024,8 @@ function createPlay({quality, onAward, onHome}) {
     hud.pages.querySelector('span').textContent = number(Engine.locate(save.data.done).stage) + ' / ' + number(stations.length);
     const flying = mode === 'bird', free = roaming() || mode === 'carried', g = goal(), guest = visiting(); hud.goal.hidden = !roaming() || !g && !guest; hud.leave.hidden = mode !== 'task';
     document.body.classList.toggle('roaming', roaming()); document.body.classList.toggle('flying', flying); $('#map').hidden = !flying;
-    $('#bird').innerHTML = flying ? image('bear') : icon('wings'); $('#bird').setAttribute('aria-label', flying ? 'عد دبًا' : 'تحوّل إلى طائر'); $('#bird').classList.toggle('fresh', !save.data.flew); hud.jump.setAttribute('aria-label', flying ? 'اصعد' : 'اقفز');
-    if (z) { const done = finished(); $('#goal span').textContent = guest ? 'العب: ' + stations[Engine.locate(save.data.done).stage].name : z.index === HUB ? zone.goalLabel?.() || '' : review >= 0 ? 'مراجعة' : done ? 'إلى المكتبة' : z.spec?.title || stations[z.index].name; $('#review').hidden = !(done && mode === 'free' && review < 0); $('#hub').hidden = z.index === HUB || !free; }
+    $('#bird').innerHTML = flying ? image('bear') : icon('wings'); $('#bird').setAttribute('aria-label', flying ? 'عودي دبًا' : 'تحوّلي إلى طائر'); $('#bird').classList.toggle('fresh', !save.data.flew); hud.jump.setAttribute('aria-label', flying ? 'اصعدي' : 'اقفزي');
+    if (z) { const done = finished(); $('#goal span').textContent = guest ? 'العبي: ' + stations[Engine.locate(save.data.done).stage].name : z.index === HUB ? zone.goalLabel?.() || '' : review >= 0 ? 'مراجعة' : done ? 'إلى المكتبة' : z.spec?.title || stations[z.index].name; $('#review').hidden = !(done && mode === 'free' && review < 0); $('#hub').hidden = z.index === HUB || !free; }
     if (!free) hud.act.hidden = true;
   }
   $('#review').onclick = () => { review = Engine.firstOf(z.index); placeMarker(); refresh(); goTo(); };
@@ -3054,7 +3054,7 @@ function createPlay({quality, onAward, onHome}) {
     if (!flyer.ready) flyer.survey(z.ground, z.root.getObjectByName('statics'));
     if (!rings) rings = createRings(z, flyer); else if (!rings.left) rings.reset(); rings.mesh.visible = true;
     mode = 'bird'; if (!quiet) p.y += .9; shape(true); flyer.start(p.heading); bird.root.position.set(p.x, p.y, p.z); bird.root.rotation.y = p.heading;
-    if (!quiet) { feathers(); sound.effect('pop3'); sound.effect('flap'); sound.effect('bird1', {gain: .5}); if (!save.data.flew) { save.write({flew: true}); banner('اصعد وانزل بالسهمين'); } }
+    if (!quiet) { feathers(); sound.effect('pop3'); sound.effect('flap'); sound.effect('bird1', {gain: .5}); if (!save.data.flew) { save.write({flew: true}); banner('اصعدي وانزلي بالسهمين'); } }
     refresh(); placeMarker();
   }
   function toBear(at, then) {
@@ -3086,7 +3086,7 @@ function createPlay({quality, onAward, onHome}) {
   }
   function openMap() {
     const now = Engine.locate(save.data.done).stage;
-    dialog('<h2>إلى أين نطير؟</h2><div class="isles">' + [...stations.map((s, i) => [i, Zones[i].title, i < now ? image('star') : i > now ? '<small>للفرجة</small>' : '<small>مهمتك هنا</small>']), [HUB, Zones[HUB].title, image('book')]].map(([i, title, mark]) => `<button data-isle="${i}"${i === z.index ? ' class="selected" aria-current="true"' : ''}>${i === HUB ? '' : '<b>' + number(i + 1) + '</b>'}<span>${title}</span>${mark}</button>`).join('') + '</div>');
+    dialog('<h2>إلى أين نطير؟</h2><div class="isles">' + [...stations.map((s, i) => [i, Zones[i].title, i < now ? image('star') : i > now ? '<small>للفرجة</small>' : '<small>مهمتكِ هنا</small>']), [HUB, Zones[HUB].title, image('book')]].map(([i, title, mark]) => `<button data-isle="${i}"${i === z.index ? ' class="selected" aria-current="true"' : ''}>${i === HUB ? '' : '<b>' + number(i + 1) + '</b>'}<span>${title}</span>${mark}</button>`).join('') + '</div>');
     $('#content').querySelectorAll('[data-isle]').forEach(b => b.onclick = () => { $('#modal').close(); if (+b.dataset.isle !== z.index) enter(+b.dataset.isle, {form: 'bird', arrive: true}); });
   }
   function soar(dt) {
@@ -3096,7 +3096,7 @@ function createPlay({quality, onAward, onHome}) {
     near = f.edge ? {label: 'إلى أين نطير؟', run: openMap} : null; hud.act.hidden = !near; if (near) hud.act.querySelector('span').textContent = near.label;
     for (const item of treasures) if (Math.hypot(p.x - item.x, p.y - item.y, p.z - item.z) < 1.5) { collect(item); break; }
     const ring = rings?.pass(p.x, p.y, p.z); if (ring) { const got = rings.total - rings.left; sound.effect('letter'); stage.puff('spark', ring.x, ring.y, ring.z, {n: 24, spread: 1.4}); hud.letters.textContent = number(got) + ' / ' + number(rings.total); hud.letters.hidden = false; clearTimeout(collect.timer); collect.timer = setTimeout(() => hud.letters.hidden = true, 2600);
-      if (!rings.left) { bird.cheer(); stage.burst(p.x, p.y, p.z, 40); sound.effect('burst'); banner('طيّار ماهر! عبرتَ كل الحلقات'); } }
+      if (!rings.left) { bird.cheer(); stage.burst(p.x, p.y, p.z, 40); sound.effect('burst'); banner('طيران ماهر! عبرتِ كل الحلقات'); } }
     const water = z.ground.height(p.x, p.z) < WATER - .1; if (water && p.y < 1.5 && f.speed > .4 && Math.random() < dt * 22) stage.puff('splash', p.x, .1, p.z, {n: 2, up: [.8, 2]});
     if (f.speed > 1.02 && (gustAt -= dt) < 0) { gustAt = 2.4; sound.effect('wind', {gain: .3}); }
   }
@@ -3168,7 +3168,7 @@ function createPlay({quality, onAward, onHome}) {
       const s = active.stand, dx = s ? s.x - p.x : 0, dz = s ? s.z - p.z : 0, d = Math.hypot(dx, dz);
       if (d > .18 && !bear.cheering) { const k = Math.min(1, d * 1.4); walker.step(dt, z.ground, dx / d * k, dz / d * k); active.push = (active.push || 0) + dt; if (active.push > 2.5) { walker.place(s.x, z.ground.floor(s.x, s.z, p.y + 2).y, s.z, p.heading); active.push = 0; } }
       else { active.push = 0; walker.step(dt, z.ground, 0, 0); const look = active.solved ? active.view.yaw + Math.PI : active.view.yaw; p.heading += lerpAngle(look - p.heading) * Math.min(1, dt * 7); }
-    } else if (mode === 'carried' && mount) { near = z.dismount ? {label: 'انزل', run: z.dismount} : null; hud.act.hidden = !near; if (near) hud.act.querySelector('span').textContent = near.label; const v = new T.Vector3(mount.offset.x, mount.offset.y, mount.offset.z).applyMatrix4(mount.object.matrixWorld); const e = new T.Euler().setFromQuaternion(mount.object.getWorldQuaternion(new T.Quaternion()), 'YXZ'); Object.assign(p, {x: v.x, y: v.y, z: v.z, vx: 0, vz: 0, vy: 0, air: false, speed: 0, heading: e.y + (mount.offset.ry || 0), floorY: v.y}); }
+    } else if (mode === 'carried' && mount) { near = z.dismount ? {label: 'انزلي', run: z.dismount} : null; hud.act.hidden = !near; if (near) hud.act.querySelector('span').textContent = near.label; const v = new T.Vector3(mount.offset.x, mount.offset.y, mount.offset.z).applyMatrix4(mount.object.matrixWorld); const e = new T.Euler().setFromQuaternion(mount.object.getWorldQuaternion(new T.Quaternion()), 'YXZ'); Object.assign(p, {x: v.x, y: v.y, z: v.z, vx: 0, vz: 0, vy: 0, air: false, speed: 0, heading: e.y + (mount.offset.ry || 0), floorY: v.y}); }
     else walker.step(dt, z.ground, 0, 0);
   }
   function steer(dt) {
@@ -3374,7 +3374,7 @@ Templates.station = {size: 8, make: (name, data) => ({
     });
     // ركوب القطار بعد اكتماله
     let riding = false;
-    z.interact({get x() { return loco.position.x; }, get z() { return loco.position.z; }, r: 4.2, up: 2, label: 'اركب القطار', when: () => laps && !riding, run() {
+    z.interact({get x() { return loco.position.x; }, get z() { return loco.position.z; }, r: 4.2, up: 2, label: 'اركبي القطار', when: () => laps && !riding, run() {
       riding = true; z.effect('whistle', {gain: .5}); z.carry(cars[0], {x: 0, y: .72, z: 0}, {sit: true});
       setTimeout(() => { if (riding) z.dismount = () => { riding = false; z.dismount = null; const q = point(front - GAP, R - 4); z.drop(q.x, q.z); }; }, 700);
     }});
@@ -3428,7 +3428,7 @@ Templates.station = {size: 8, make: (name, data) => ({
       restore, outcome,
       fits: (i, q) => plain(q) && q.pictures, panel: () => ({forward: 8.4, also: []}),
       async fill(from, to, live) { for (let i = from; i < to; i++) { pieces[i].visible = true; z.pop(pieces[i], .5); } z.effect('rail'); await roll(stop(to), .8 * (to - from)); },
-      next: (i, to) => ({label: 'اركب القطار', async run() { if (cars.length < to) restore(to); z.carry(cars[0], {x: 0, y: .78, z: 0}); z.release(); await roll((to - .56) * STEP, 2.2); if (!z.alive) return; const q = z.at(to, 3.2, -1); z.drop(q.x, q.z); z.effect('land'); }}),
+      next: (i, to) => ({label: 'اركبي القطار', async run() { if (cars.length < to) restore(to); z.carry(cars[0], {x: 0, y: .78, z: 0}); z.release(); await roll((to - .56) * STEP, 2.2); if (!z.alive) return; const q = z.at(to, 3.2, -1); z.drop(q.x, q.z); z.effect('land'); }}),
       present(i, q, choices) {
         const slots = z.row(i, choices.length, {gap: 2.5, forward: 8.9, up: 1.75, stand: 6}), wagons = choices.map((id, k) => { const g = wagon(tints[(i * 3 + k * 2) % 8]); g.position.set(slots[k].x, 1.28, slots[k].z); g.rotation.y = z.spots[i].yaw + Math.PI / 2; z.root.add(g); z.pop(g, .4 + k * .1); return g; });
         slots.forEach(s => s.y = 2.85); let closed = false;
@@ -3666,7 +3666,7 @@ Templates.orchard = {size: 7, make(name, data, station) {
     b.torus(.8, .2, 0xb07b45, {x: last.x, y: last.y + .16, z: last.z, rx: Math.PI / 2, seg: 14});
     z.quill = {x: last.x, y: last.y + .3, z: last.z};
     { const q = s => { const c = curve.at(s); return {x: c.x, z: c.z}; }; z.letters = [q((stops[0] + stops[1]) / 2), {...q((stops[3] + stops[4]) / 2), up: 2.3}, q((stops[5] + stops[6]) / 2)]; }
-    let shaking = false; z.interact({x: Math.sin(doorway) * 3.6, z: Math.cos(doorway) * 3.6, r: 3.2, label: 'هزّ الشجرة', when: () => !shaking && shown >= 7, run() { shaking = true; z.effect('leaves', {variants: 2, gain: .8}); for (let k = 0; k < 14; k++) z.fx.puff('leaf', z.rand(-7, 7), TOP + 13, z.rand(-7, 7), {n: 3, color: ['#ffc3d4', '#ffe3ea', '#a5db57'], up: [-1.4, 0], g: 1.6, life: [2, 3]}); z.wait(1.4).then(() => shaking = false); }});
+    let shaking = false; z.interact({x: Math.sin(doorway) * 3.6, z: Math.cos(doorway) * 3.6, r: 3.2, label: 'هزّي الشجرة', when: () => !shaking && shown >= 7, run() { shaking = true; z.effect('leaves', {variants: 2, gain: .8}); for (let k = 0; k < 14; k++) z.fx.puff('leaf', z.rand(-7, 7), TOP + 13, z.rand(-7, 7), {n: 3, color: ['#ffc3d4', '#ffe3ea', '#a5db57'], up: [-1.4, 0], g: 1.6, life: [2, 3]}); z.wait(1.4).then(() => shaking = false); }});
 
     // ---------- الحالة
     let shown = 0, wideShot = false;
@@ -4540,7 +4540,7 @@ Templates.harbour = {size: 4, make(name, data, station) {
       // ---- قارب النزهة بعد اكتمال المهام
       const boat = z.group(0, 0, -11.1, Math.PI / 2); boat.add(z.build(m => { m.push({y: -.15, s: .34}).add(small2, null, {}).box(4.2, .3, 1.1, W1, {y: 3, z: 1.2, r: .03}).box(4.2, .3, 1.3, W1, {y: 3, z: -2.6, r: .03}).cyl(.2, .26, 9, W0, {y: 6, z: 2.6, seg: 8}).pop(); })); { const s = new Kit.Builder().add(sail(T, 3.6, 2.2, -.7, '#ffc23d'), null, {}).mesh(); s.position.set(0, 2.9, .85); s.rotation.x = .5; boat.add(s); }
       const trip = new T.CatmullRomCurve3([[0, -11.1], [5.5, -14.5], [12, -20.5], [20, -24.5], [23.5, -20.5], [20.6, -13], [14.5, -8.5], [13.4, -14.5], [8, -24], [-3, -27], [-13, -24], [-18, -14], [-14.4, -8], [-12.8, -15.5], [-6.5, -15]].map(([x, q]) => V(x, 0, q)), true, 'centripetal'), tripLength = trip.getLength(); let riding = 0, tripAt = 0, tripPlay = 0; trip.arcLengthDivisions = 300;
-      z.interact({x: 0, z: -8.7, r: 2.3, up: 1.6, label: 'اركب القارب', when: () => shown >= 4 && !riding, run() { if (riding) return; riding = 1; tripAt = 0; tripPlay = 0; z.effect('bell', {gain: .5}); z.effect('splash', {gain: .4}); z.carry(boat, {x: 0, y: 1, z: -.75}, {sit: true}); } });
+      z.interact({x: 0, z: -8.7, r: 2.3, up: 1.6, label: 'اركبي القارب', when: () => shown >= 4 && !riding, run() { if (riding) return; riding = 1; tripAt = 0; tripPlay = 0; z.effect('bell', {gain: .5}); z.effect('splash', {gain: .4}); z.carry(boat, {x: 0, y: 1, z: -.75}, {sit: true}); } });
       function sailBoat(dt, t) {
         if (riding) { $('#act').hidden = true; const u = tripAt / tripLength; tripAt = Math.min(tripLength, tripAt + dt * 6.2 * Math.min(1, .15 + tripAt / 4, .12 + (tripLength - tripAt) / 5)); trip.getPointAt(Math.min(1, u), va); trip.getTangentAt(Math.min(.9999, u), vb); boat.position.x = va.x; boat.position.z = va.z; boat.rotation.y = Math.atan2(vb.x, vb.z); if (Math.random() < dt * 9) z.fx.puff('water', va.x + vb.x * 1.7, .1, va.z + vb.z * 1.7, {n: 2, size: [.18, .4], up: [.8, 1.9]}); if ((tripPlay -= dt) < 0) { tripPlay = 5; z.effect('wave', {gain: .4}); }
           if (tripAt >= tripLength - .02) { riding = 0; boat.position.set(0, 0, -11.1); boat.rotation.y = Math.PI / 2; z.drop(0, -8.4); z.effect('land'); } }
@@ -4819,10 +4819,10 @@ Zones[9] = {
       const ribbon = z.build(m => { for (const s of [-1, 1]) m.box(3.9, .42, .08, color, {y: 1.7, rz: s * .62, z: s * .05, r: .03}); m.sphere(.42, 0xffd24a, {y: 1.7, z: .1, sz: .5}); m.box(.12, .26, .1, 0x7a4320, {y: 1.66, z: .32, r: .02}); }); g.add(ribbon);
       const wall = ground.solid({x, z: zz, hw: 1.4, hd: .25, ry: a + Math.PI, y1: y + 4, sight: false});
       const badge = Kit.picture('star', .8, {frame: false}); badge.position.set(1.75, 2.4, .46); g.add(badge);
-      z.interact({x: Math.sin(a) * 18.6, z: Math.cos(a) * 18.6, r: 2.3, up: 2.4, get label() { return i <= stageNow() ? 'ادخل' : 'مغلقة'; }, run: () => visit(i)});
+      z.interact({x: Math.sin(a) * 18.6, z: Math.cos(a) * 18.6, r: 2.3, up: 2.4, get label() { return i <= stageNow() ? 'ادخلي' : 'مغلقة'; }, run: () => visit(i)});
       return {a, veil, ribbon, wall, badge, i};
     });
-    function visit(i) { if (i <= stageNow() && i < GATES) { sound.effect('door'); window.game.enter(i, {arrive: true}); } else { sound.effect('wrong'); window.game.banner('أكمل «' + stations[Math.min(GATES - 1, stageNow())].name + '» أولًا'); } }
+    function visit(i) { if (i <= stageNow() && i < GATES) { sound.effect('door'); window.game.enter(i, {arrive: true}); } else { sound.effect('wrong'); window.game.banner('أكملي «' + stations[Math.min(GATES - 1, stageNow())].name + '» أولًا'); } }
     // السير عبر البوابة المفتوحة يدخل المنطقة
     let leaving = false;
     z.update((dt, t) => {
@@ -4882,19 +4882,19 @@ $('#full').onclick = async () => { try { if (document.fullscreenElement) await d
 function dialog(html) { $('#content').innerHTML = html; if (!modal.open) modal.showModal(); }
 $('#close').onclick = () => modal.close();
 $('#help').onclick = () => {
-  dialog('<h2>كيف ألعب؟</h2><ol class="how"><li>' + image('star') + 'اتبع النجمة، أو اضغط زرّها ليمشي الدب إليها.</li><li>' + icon('volume') + 'استمع إلى السؤال.</li><li>' + icon('hand') + 'اضغط الإجابة، وشاهد ما يتغيّر في الوادي!</li><li>' + icon('library') + 'أعد الصفحات كلها إلى الكتاب لتأخذ شهادتك.</li><li>' + icon('wings') + 'تحوّل إلى طائر صغير وتجوّل في الوادي كله.</li></ol><p class="keys">على الحاسوب: الأسهم أو WASD للمشي، والمسافة للقفز، وE للتفاعل، وF للطائر. وفي الطيران: المسافة للصعود، وShift للنزول.</p><button class="green" id="understood">فهمت</button>');
+  dialog('<h2>كيف ألعب؟</h2><ol class="how"><li>' + image('star') + 'اتبعي النجمة، أو اضغطي زرّها ليمشي الدب إليها.</li><li>' + icon('volume') + 'استمعي إلى السؤال.</li><li>' + icon('hand') + 'اضغطي الإجابة، وشاهدي ما يتغيّر في الوادي!</li><li>' + icon('library') + 'أعيدي الصفحات كلها إلى الكتاب لتأخذي شهادتكِ.</li><li>' + icon('wings') + 'تحوّلي إلى طائر صغير وتجوّلي في الوادي كله.</li></ol><p class="keys">على الحاسوب: الأسهم أو WASD للمشي، والمسافة للقفز، وE للتفاعل، وF للطائر. وفي الطيران: المسافة للصعود، وShift للنزول.</p><button class="green" id="understood">فهمت</button>');
   $('#understood').onclick = () => modal.close(); sound.play('welcome', 'name', 'go', 'guide', 'goal');
 };
 modal.onclose = () => { if (screen === 'start') sound.stop(); };
 function confirmReset(text, yes) {
-  dialog('<h2>انتبه!</h2><p>' + text + '</p><div class="row"><button id="no">رجوع</button><button class="green" id="yes">نعم، ابدأ من جديد</button></div>');
+  dialog('<h2>انتبهي!</h2><p>' + text + '</p><div class="row"><button id="no">رجوع</button><button class="green" id="yes">نعم، ابدئي من جديد</button></div>');
   $('#no').onclick = () => modal.close(); $('#yes').onclick = () => { modal.close(); yes(); };
 }
 $('#prefs').onclick = () => {
   const levels = [['voice', 'صوت السؤال'], ['nature', 'الطيور وخرير الماء'], ['effects', 'مؤثرات اللعب']].map(([id, label]) =>
     `<label class="level">${label}<output>${number(sound.levels[id])}٪</output><input type="range" min="0" max="100" value="${sound.levels[id]}" data-channel="${id}" aria-label="${label}" dir="ltr"></label>`).join('');
-  dialog('<h2>الإعدادات</h2>' + levels + '<button id="sample">' + icon('volume') + 'جرّب الصوت</button><hr><p>جودة الرسوم</p><div class="row">' + ['خفيفة', 'متوسطة', 'عالية'].map((s, i) => '<button data-q="' + i + '" class="' + (save.data.quality === i ? 'selected' : '') + '">' + s + '</button>').join('') +
-    '</div><p>«خفيفة» رسوم مسطّحة للأجهزة البطيئة.</p><label class="check"><input type="checkbox" id="calm"' + (calm() ? ' checked' : '') + '> تقليل الحركة</label><hr><p>' + [CONTENT.subtitle, CONTENT.school, CONTENT.source && 'المصدر: ' + CONTENT.source].filter(Boolean).join('<br>') + '</p><p>يُحفظ تقدّم آخر لاعب على هذا الجهاز فقط.</p><button id="credits">المصادر والتراخيص</button>');
+  dialog('<h2>الإعدادات</h2>' + levels + '<button id="sample">' + icon('volume') + 'جرّبي الصوت</button><hr><p>جودة الرسوم</p><div class="row">' + ['خفيفة', 'متوسطة', 'عالية'].map((s, i) => '<button data-q="' + i + '" class="' + (save.data.quality === i ? 'selected' : '') + '">' + s + '</button>').join('') +
+    '</div><p>«خفيفة» رسوم مسطّحة للأجهزة البطيئة.</p><label class="check"><input type="checkbox" id="calm"' + (calm() ? ' checked' : '') + '> تقليل الحركة</label><hr><p>' + [CONTENT.subtitle, CONTENT.school, CONTENT.source && 'المصدر: ' + CONTENT.source].filter(Boolean).join('<br>') + '</p><p>يُحفظ تقدّم آخر لاعبة على هذا الجهاز فقط.</p><button id="credits">المصادر والتراخيص</button>');
   $('#content').querySelectorAll('[data-channel]').forEach(slider => slider.oninput = () => { sound.setLevel(slider.dataset.channel, slider.valueAsNumber); slider.previousElementSibling.textContent = number(slider.valueAsNumber) + '٪'; updateSound(); });
   $('#sample').onclick = () => { sound.mute(false); updateSound(); sound.play('welcome'); sound.effect('letter'); };
   $('#calm').onchange = e => save.write({calm: e.target.checked});
@@ -4910,7 +4910,7 @@ function home() { closeWorlds(); sound.stop(); show('start'); updateEntry(); }
 $('#back').onclick = home;
 function updateEntry() {
   const name = input.value.trim(), same = name && name === save.data.name;
-  $('#play span').textContent = same && save.data.done >= Engine.total ? 'عرض الشهادة' : same && save.data.done ? 'أكمل المغامرة' : 'ابدأ المغامرة';
+  $('#play span').textContent = same && save.data.done >= Engine.total ? 'عرض الشهادة' : same && save.data.done ? 'أكملي المغامرة' : 'ابدئي المغامرة';
 }
 input.oninput = () => { input.setCustomValidity(''); updateEntry(); }; updateEntry();
 // ملفات العالم ثلاثي الأبعاد. تُعاد المحاولة مرتين بعنوان جديد قبل إعلان الفشل.
@@ -4924,8 +4924,8 @@ const loadThree = () => loading ??= Promise.all([load('THREE', 'assets/three.min
 const webgl = () => { try { const gl = document.createElement('canvas').getContext('webgl2'); const ok = !!gl; gl?.getExtension('WEBGL_lose_context')?.loseContext(); return ok; } catch { return false; } };
 $('#entry').onsubmit = e => {
   e.preventDefault(); if (pending) return; player = input.value.trim();
-  if (!/\p{L}/u.test(player)) { input.setCustomValidity('اكتب اسمك بالحروف'); input.reportValidity(); return; }
-  if (player !== save.data.name) { if (save.data.name && save.data.done) { confirmReset('سيُمسح تقدّم «<bdi></bdi>» ويبدأ لاعب جديد.', () => { save.reset(player); open(); }); $('#content bdi').textContent = save.data.name; return; } save.reset(player); }
+  if (!/\p{L}/u.test(player)) { input.setCustomValidity('اكتبي اسمكِ بالحروف'); input.reportValidity(); return; }
+  if (player !== save.data.name) { if (save.data.name && save.data.done) { confirmReset('سيُمسح تقدّم «<bdi></bdi>» وتبدأ لاعبة جديدة.', () => { save.reset(player); open(); }); $('#content bdi').textContent = save.data.name; return; } save.reset(player); }
   if (save.data.done >= Engine.total) return award(); open();
 };
 async function open() {
@@ -4944,9 +4944,9 @@ async function open() {
 function trouble(why, error) {
   if (screen === 'world') home();
   dialog('<h2>لم يُفتح الوادي</h2><p>' + {
-    files: 'لم يكتمل تنزيل رسوم الوادي. تأكّد من الإنترنت ثم أعد المحاولة.',
-    graphics: 'المتصفح لا يشغّل الرسوم ثلاثية الأبعاد الآن. أغلق النوافذ الأخرى أو حدّث المتصفح، ثم أعد المحاولة.',
-    error: 'حدث خطأ أثناء رسم الوادي. أعد المحاولة.'}[why] + '</p><div class="row"><button id="again3d" class="green">أعد المحاولة</button><button id="flat">العب برسوم بسيطة</button></div>' + (error ? '<pre dir="ltr" class="why"></pre>' : ''));
+    files: 'لم يكتمل تنزيل رسوم الوادي. تأكّدي من الإنترنت ثم أعيدي المحاولة.',
+    graphics: 'المتصفح لا يشغّل الرسوم ثلاثية الأبعاد الآن. أغلقي النوافذ الأخرى أو حدّثي المتصفح، ثم أعيدي المحاولة.',
+    error: 'حدث خطأ أثناء رسم الوادي. أعيدي المحاولة.'}[why] + '</p><div class="row"><button id="again3d" class="green">أعيدي المحاولة</button><button id="flat">العبي برسوم بسيطة</button></div>' + (error ? '<pre dir="ltr" class="why"></pre>' : ''));
   if (error) $('#content .why').textContent = String(error.message || error).slice(0, 160);
   $('#again3d').onclick = () => { modal.close(); open(); };
   $('#flat').onclick = () => { modal.close(); if (why !== 'files') save.write({quality: 0}); openLight(); }; // انقطاع الإنترنت عابر، فلا يُحفظ
@@ -4972,7 +4972,7 @@ updateSound(); document.fonts.load('50px Naskh', 'س'); document.fonts.load('50p
   // داخل التطبيق المثبّت يظهر الزر حتى يكتمل التحميل فقط، وعليه النسبة
   const label = button.lastChild;
   const set = (s, p = percent) => {
-    state = s; percent = p; label.textContent = s === 'loading' ? ` التحميل ${number(p)}٪` : ' حمّل اللعبة';
+    state = s; percent = p; label.textContent = s === 'loading' ? ` التحميل ${number(p)}٪` : ' حمّلي اللعبة';
     if (installed()) button.hidden = s === 'ready'; draw();
   };
   device.addEventListener('message', e => { if (e.data?.total && state === 'loading') set('loading', Math.floor(e.data.done / e.data.total * 100)); });
@@ -4991,18 +4991,18 @@ updateSound(); document.fonts.load('50px Naskh', 'س'); document.fonts.load('50p
       follow(reg.installing); reg.addEventListener('updatefound', () => follow(reg.installing));
     } catch { if (state !== 'ready') set('failed'); }
   }
-  const steps = () => ios ? '<p>لتظهر أيقونة على الشاشة، من متصفح Safari:</p><ol><li>اضغط زر المشاركة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li></ol><p>ثبّتها قبل بدء اللعب، فالتقدّم في المتصفح لا ينتقل إلى الأيقونة. وافتحها مرة وأنت متصل بالإنترنت.</p>'
-    : '<p>لتظهر أيقونة على الشاشة: افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن لم تجدها فافتح الرابط في Chrome.</p>';
+  const steps = () => ios ? '<p>لتظهر أيقونة على الشاشة، من متصفح Safari:</p><ol><li>اضغطي زر المشاركة.</li><li>اختاري «إضافة إلى الشاشة الرئيسية».</li></ol><p>ثبّتيها قبل بدء اللعب، فالتقدّم في المتصفح لا ينتقل إلى الأيقونة. وافتحيها مرة وأنتِ متصلة بالإنترنت.</p>'
+    : '<p>لتظهر أيقونة على الشاشة: افتحي قائمة المتصفح، ثم اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن لم تجديها فافتحي الرابط في Chrome.</p>';
   function draw() {
     const box = $('#getting'); if (!box) return;
-    box.innerHTML = state === 'failed' ? '<p>انقطع التحميل. تأكّد من الإنترنت ثم أعد المحاولة.</p><button id="retry" class="green">أعد المحاولة</button>'
+    box.innerHTML = state === 'failed' ? '<p>انقطع التحميل. تأكّدي من الإنترنت ثم أعيدي المحاولة.</p><button id="retry" class="green">أعيدي المحاولة</button>'
       : state !== 'ready' ? `<p role="status">جارٍ التحميل… ${number(percent)}٪</p><progress max="100" value="${percent}" aria-label="التحميل"></progress>`
-      : '<p class="done" role="status">تمّ! اللعبة تعمل الآن بلا إنترنت.</p>' + (installed() ? '' : prompt ? '<button id="install" class="green">ثبّتها على الشاشة</button>' : steps());
+      : '<p class="done" role="status">تمّ! اللعبة تعمل الآن بلا إنترنت.</p>' + (installed() ? '' : prompt ? '<button id="install" class="green">ثبّتيها على الشاشة</button>' : steps());
     if ($('#retry')) $('#retry').onclick = fetchAll;
     if ($('#install')) $('#install').onclick = async () => { const p = prompt; prompt = null; p.prompt(); const {outcome} = await p.userChoice; if (outcome === 'accepted') modal.close(); else draw(); };
   }
   button.onclick = () => {
-    dialog(`<h2>حمّل اللعبة</h2><p>الحجم ${mega(size)}، مرة واحدة.</p><div id="getting"></div>` + (matchMedia('(hover:hover) and (pointer:fine)').matches ? `<hr><p>للحاسوب أو ذاكرة USB: <a href="game-offline.html" download>اللعبة في ملف واحد</a> (${mega(fileSize)})</p>` : ''));
+    dialog(`<h2>حمّلي اللعبة</h2><p>الحجم ${mega(size)}، مرة واحدة.</p><div id="getting"></div>` + (matchMedia('(hover:hover) and (pointer:fine)').matches ? `<hr><p>للحاسوب أو ذاكرة USB: <a href="game-offline.html" download>اللعبة في ملف واحد</a> (${mega(fileSize)})</p>` : ''));
     draw(); fetchAll();
   };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; draw(); });

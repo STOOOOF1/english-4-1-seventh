@@ -12,7 +12,7 @@ function createSound(settings, urlFor) {
   let ctx, speech, background, loop, current, playing = false;
   let muted = !!settings.muted, unlocked = false, turn = 0, timer;
   // عبارات الواجهة. وما عداها يُنطق كما هو: نص السؤال نفسه.
-  const phrases = {welcome: 'أهلًا بك!', name: 'اكتب اسمك', go: 'هيا نبدأ المغامرة', guide: 'اتبع النجمة', goal: '', next: 'هيا إلى المحطة التالية', next2: 'المغامرة مستمرة', finish: 'مبارك! أكملت المغامرة', certificate: 'هذه شهادتك', ok: 'أحسنت', great: 'رائع', right: 'إجابة صحيحة', excellent: 'ممتاز', write: 'تتبع الخط', ...CONTENT.phrases};
+  const phrases = {welcome: 'أهلًا بكِ!', name: 'اكتبي اسمكِ', go: 'هيا نبدأ المغامرة', guide: 'اتبعي النجمة', goal: '', next: 'هيا إلى المحطة التالية', next2: 'المغامرة مستمرة', finish: 'مبارك! أكملتِ المغامرة', certificate: 'هذه شهادتكِ', ok: 'أحسنتِ', great: 'رائع', right: 'إجابة صحيحة', excellent: 'ممتاز', write: 'تتبعي الخط', ...CONTENT.phrases};
   // التسجيلات: js/voices.js يربط النص المنطوق بملفه، والمؤثر ببديله. وما لا تسجيل له ينطقه الجهاز.
   const recorded = window.VOICES || {}, swaps = window.EFFECTS || {}, clips = new Set([...(CONTENT.clips || []), 'valley']), clip = name => clips.has(name) ? name : recorded[String(phrases[name] ?? name).replace(/[\u2066\u2069]/g, '')], has = name => !!clip(name), lang = CONTENT.lang || 'ar';
   // لا يُنطق شيء إن لم يكن في الجهاز صوت بلغة المحتوى، فالنطق بصوت لغة أخرى يُفسد التعلّم

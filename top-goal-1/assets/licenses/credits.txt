@@ -1,0 +1,11 @@
+Three.js r160 (MIT), fonts Baloo Bhaijaan 2, Noto Naskh Arabic and Lalezar (SIL OFL).
+Latin letters: Baloo Bhaijaan 2 SemiBold, latin subset (SIL OFL), via @fontsource/baloo-bhaijaan-2.
+Noto Emoji artwork © Google, Inc. (Apache License 2.0), via @svgmoji/noto.
+Some pictures (grandparents, parents, cousins, lost) combine two or more Noto drawings.
+https://github.com/googlefonts/noto-emoji
+
+Outdoor ambience: stereo mix, EQ and loop made from these CC0 field recordings,
+distributed by Blanket (https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md).
+Birds by kvgarlic, edited by Porrumentzio: https://freesound.org/people/kvgarlic/sounds/156826/
+Stream by gluckose: https://freesound.org/people/gluckose/sounds/333987/
+https://creativecommons.org/publicdomain/zero/1.0/

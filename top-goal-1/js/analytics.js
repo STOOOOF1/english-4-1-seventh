@@ -65,6 +65,16 @@
   let lastDone = progress().done;
   send('page_view', false);
 
+  /* التتبع الموحد لكل أدوات أبو وتين: تظهر زيارات اللعبة أيضًا في لوحة
+     t.zarraqai.com باسم en41، إلى جانب لوحتها الخاصة بالمهام والمدينة. */
+  try {
+    const unified = document.createElement('script');
+    unified.defer = true;
+    unified.src = 'https://stoooof1.github.io/landing-pages/analytics.js';
+    unified.dataset.page = 'en41';
+    document.head.append(unified);
+  } catch {}
+
   /* المدينة الفعلية: إذن موقع مرة واحدة عند أول لمسة، بدقة منخفضة تكفي للمدينة.
      الإحداثيات لا تُرسل إلينا ولا تُحفظ؛ تُحوَّل على الجهاز إلى اسم مدينة فقط.
      إن رُفض الإذن بقيت مدينة الشبكة التقريبية من الخادم. */

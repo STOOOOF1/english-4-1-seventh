@@ -42,8 +42,19 @@
     try { total = (window.Engine && Engine.total) || 0; } catch {}
     return {done, total};
   }
+  /* طراز الجوال: كروم أندرويد يكشفه عند الطلب، والآيفون لا يكشف طرازه. */
+  let deviceModel = '';
+  try {
+    const m = navigator.userAgent.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build\/|\))/);
+    if (m && m[1].trim().toUpperCase() !== 'K') deviceModel = m[1].trim().slice(0, 60);
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['model'])
+        .then(v => { if (v && v.model) deviceModel = String(v.model).slice(0, 60); })
+        .catch(() => {});
+    }
+  } catch {}
   function props() {
-    return {...progress(), duration_s: Math.round((Date.now() - startedAt) / 1000)};
+    return {...progress(), duration_s: Math.round((Date.now() - startedAt) / 1000), model: deviceModel};
   }
   function send(event, beacon) {
     const payload = JSON.stringify({
